@@ -133,7 +133,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       els.grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>Nenhuma obra encontrada</h3>
-          <p>Não há fontes primárias correspondentes à combinação atual de período, idioma e busca.</p>
+          <p>Não há obras correspondentes à combinação atual de período, idioma e busca.</p>
           <button type="button" class="btn btn-secondary" id="catalog-empty-reset">Limpar filtros do catálogo</button>
         </div>
       `;

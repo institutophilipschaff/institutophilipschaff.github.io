@@ -1,18 +1,18 @@
 # Institutos Philip Schaff
 
-Site editorial, bilíngue e acessível de acesso aberto dedicado a fontes primárias da História da Igreja em língua portuguesa.
+Site editorial, bilíngue e acessível de acesso aberto dedicado às obras de Philip Schaff (1819–1893) e a textos paralelos à sua produção acadêmica em língua portuguesa.
 
 🌐 **Site publicado:** https://institutophilipschaff.github.io/
 
 ## Recursos Principais
 
 - **4 Temas de Acessibilidade (WCAG AA/AAA):** Papel Editorial, Sépia de Arquivo, Noturno Scriptorium e Alto Contraste AAA, além de ajuste de tamanho de fonte, alternância para **Atkinson Hyperlegible** e modos de espaçamento confortável/dislexia.
-- **Catálogo Filtravel:** Busca textual, ordenação cronológica/alfabética e filtros combináveis por período histórico (Séc. I–XIX) e idioma original (Grego Koiné/Patrístico, Latim, Alemão e Inglês).
-- **Linha do Tempo Interativa:** Marcos conciliares, patrísticos, medievais, reformados e modernos integrados diretamente ao leitor.
+- **Catálogo Filtravel:** Busca textual, ordenação cronológica/alfabética e filtros combináveis por período histórico e idioma original (Inglês, Alemão, Francês e Português).
+- **Linha do Tempo Interativa:** Marcos históricos integrados diretamente ao leitor.
 - **Leitor Imersivo Bilíngue:** Texto paralelo sincronizado (`Original | Português`), modos de coluna única, **Modo Foco**, barra de progresso e folha de estilos de impressão.
-- **Notas Críticas Clicáveis:** Marcadores numéricos interativos no texto conectados ao painel lateral de aparato filológico/histórico com retorno de foco ao trecho.
+- **Notas Críticas Clicáveis:** Marcadores numéricos interativos no texto conectados ao painel lateral de notas com retorno de foco ao trecho.
 - **Gerador de Citação ABNT:** Referências prontas segundo a **ABNT NBR 6023:2018**, citações no texto (**NBR 10520**) e exportação **BibTeX** (com cópia formatada para Word/Google Docs).
-- **Estúdio do Tradutor:** Bancada completa para preparar novas edições bilíngues com paleta de caracteres gregos/latinos/alemães, editor de notas críticas, prévia ao vivo, teste imediato no Leitor e exportação/importação em JSON e Markdown.
+- **Estúdio do Tradutor:** Bancada completa para preparar novas edições bilíngues com paleta de caracteres editoriais, editor de notas críticas, prévia ao vivo, teste imediato no Leitor e exportação/importação em JSON e Markdown.
 
 ## Estrutura do Projeto
 

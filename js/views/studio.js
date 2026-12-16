@@ -8,13 +8,12 @@ import { PERIODS, LANGUAGES } from '../data/corpus.js';
 import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js';
 import { formatTranslationWithNotes } from './reader.js';
 
-const DRAFT_STORAGE_KEY = 'ips_studio_draft_v2';
+const DRAFT_STORAGE_KEY = 'ips_studio_draft_v3';
 
-const CLASSICAL_CHARS = [
-  '§', '—', '«', '»', '†',
-  'α', 'β', 'γ', 'δ', 'ε', 'η', 'θ', 'λ', 'μ', 'π', 'ρ', 'σ', 'τ', 'φ', 'χ', 'ψ', 'ω',
-  'ά', 'έ', 'ή', 'ί', 'ό', 'ύ', 'ώ', 'ἀ', 'ἁ', 'ἐ', 'ἑ', 'ὀ', 'ὁ',
-  'ā', 'ē', 'ī', 'ō', 'ū', 'æ', 'œ', 'ä', 'ö', 'ü', 'ß'
+const EDITORIAL_CHARS = [
+  '§', '—', '–', '«', '»', '“', '”', '†',
+  'ä', 'ö', 'ü', 'Ä', 'Ö', 'Ü', 'ß',
+  'é', 'è', 'ê', 'à', 'ç', 'œ', 'æ'
 ];
 
 function createBlankDraft() {
@@ -26,8 +25,8 @@ function createBlankDraft() {
     authorAbnt: '',
     year: '',
     yearDisplay: '',
-    period: 'era-patristica',
-    language: 'la',
+    period: 'era-moderna',
+    language: 'en',
     translator: '',
     sourceEdition: '',
     summary: '',
@@ -118,8 +117,8 @@ export function createStudioView({ onPublishCustomWork, onNotify }) {
   function renderCharBar() {
     if (!els.charBar) return;
     els.charBar.innerHTML =
-      `<span class="a11y-label" style="margin-right:0.35rem;">Caracteres clássicos:</span>` +
-      CLASSICAL_CHARS.map(
+      `<span class="a11y-label" style="margin-right:0.35rem;">Caracteres editoriais:</span>` +
+      EDITORIAL_CHARS.map(
         (ch) => `<button type="button" class="char-btn" data-insert-char="${escapeHtml(ch)}" title="Inserir ${escapeHtml(ch)}">${escapeHtml(ch)}</button>`
       ).join('');
   }
