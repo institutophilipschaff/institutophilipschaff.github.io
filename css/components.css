@@ -312,6 +312,13 @@ body.focus-mode .site-footer {
   border-radius: var(--radius-sm);
 }
 
+.hero-figure-volumes img {
+  aspect-ratio: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: #F4F4F4;
+}
+
 .hero-figure figcaption {
   margin-top: 0.65rem;
   font-size: 0.8rem;
