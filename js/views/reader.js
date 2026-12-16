@@ -49,6 +49,12 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
   function populateWorkSelect() {
     if (!els.workSelect) return;
     const works = getAllWorks();
+    if (!works.length) {
+      els.workSelect.innerHTML = '<option value="">Nenhuma obra publicada</option>';
+      els.workSelect.disabled = true;
+      return;
+    }
+    els.workSelect.disabled = false;
     els.workSelect.innerHTML = works
       .map(
         (w) =>
@@ -112,7 +118,35 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
   function renderWork(workId) {
     const works = getAllWorks();
     const work = getWorkById(workId) || works[0];
-    if (!work) return;
+
+    if (!work) {
+      state.workId = null;
+      state.activeNoteId = null;
+      populateWorkSelect();
+      if (els.citeBtn) els.citeBtn.disabled = true;
+      if (els.printBtn) els.printBtn.disabled = true;
+      if (els.paper) {
+        els.paper.innerHTML = `
+          <div class="empty-state" style="border:none;padding:2.5rem 1rem;">
+            <span class="kicker">Leitor Bilíngue</span>
+            <h2 style="margin-top:0.5rem;">Nenhuma obra carregada no momento</h2>
+            <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
+              O catálogo oficial está vazio aguardando a publicação das primeiras traduções validadas. Você já pode redigir e testar edições bilíngues com notas clicáveis e citação ABNT diretamente no Estúdio do Tradutor.
+            </p>
+            <a href="#estudio" class="btn btn-primary">Abrir Estúdio do Tradutor</a>
+          </div>
+        `;
+      }
+      if (els.notesCount) els.notesCount.textContent = '0 notas';
+      if (els.notesList) {
+        els.notesList.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">As notas críticas da obra selecionada aparecerão aqui.</p>`;
+      }
+      if (els.progressBar) els.progressBar.style.width = '0%';
+      return;
+    }
+
+    if (els.citeBtn) els.citeBtn.disabled = false;
+    if (els.printBtn) els.printBtn.disabled = false;
 
     state.workId = work.id;
     state.activeNoteId = null;

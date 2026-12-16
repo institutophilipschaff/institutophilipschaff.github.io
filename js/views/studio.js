@@ -8,7 +8,7 @@ import { PERIODS, LANGUAGES } from '../data/corpus.js';
 import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js';
 import { formatTranslationWithNotes } from './reader.js';
 
-const DRAFT_STORAGE_KEY = 'ips_studio_draft_v1';
+const DRAFT_STORAGE_KEY = 'ips_studio_draft_v2';
 
 const CLASSICAL_CHARS = [
   '§', '—', '«', '»', '†',
@@ -17,47 +17,6 @@ const CLASSICAL_CHARS = [
   'ā', 'ē', 'ī', 'ō', 'ū', 'æ', 'œ', 'ä', 'ö', 'ü', 'ß'
 ];
 
-const SAMPLE_DRAFT = {
-  id: 'inacio-romanos-4',
-  title: 'Epístola aos Romanos: O Trigo de Deus (Cap. IV)',
-  originalTitle: 'Πρὸς Ῥωμαίους (Κεφ. Δʹ)',
-  author: 'Inácio de Antioquia',
-  authorAbnt: 'INÁCIO DE ANTIOQUIA',
-  year: 110,
-  yearDisplay: 'c. 107–110 d.C.',
-  period: 'igreja-primitiva',
-  language: 'grc',
-  translator: 'Tradutor Colaborador — Estúdio IPS',
-  sourceEdition: 'Texto grego segundo M. W. Holmes, The Apostolic Fathers (3ª ed., 2007).',
-  summary: 'Escrita a caminho do martírio em Roma, esta passagem clássica apresenta a metáfora eucarística de Inácio como "trigo de Deus" moído para tornar-se pão puro de Cristo.',
-  segments: [
-    {
-      num: '4.1',
-      original: 'Ἐγὼ γράφω πάσαις ταῖς ἐκκλησίαις καὶ ἐντέλλομαι πᾶσιν, ὅτι ἐγὼ ἑκὼν ὑπὲρ Θεοῦ ἀποθνῄσκω, ἐάνπερ ὑμεῖς μὴ κωλύσητε. Παρακαλῶ ὑμᾶς, μὴ εὔνοια ἄκαιρος γένησθέ μοι.',
-      translation: 'Eu escrevo a todas as igrejas e a todos recomendo que morro de livre vontade por Deus, contanto que vós não me impeçais. Suplico-vos que não vos torneis para mim uma benevolência inoportuna.[1]'
-    },
-    {
-      num: '4.1b',
-      original: 'Ἄφετέ με θηρίων εἶναι βοράν, δι’ ὧν ἔνεστιν Θεοῦ ἐπιτυχεῖν. Σῖτός εἰμι Θεοῦ, καὶ δι’ ὀδόντων θηρίων ἀλήθομαι, ἵνα καθαρὸς ἄρτος εὑρεθῶ τοῦ Χριστοῦ.',
-      translation: 'Deixai-me ser alimento das feras, por meio das quais me é dado alcançar a Deus. Sou trigo de Deus, e sou moído pelos dentes das feras, para que eu seja achado pão puro de Cristo.[2]'
-    }
-  ],
-  notes: [
-    {
-      id: 1,
-      type: 'Contexto Histórico',
-      lemma: 'benevolência inoportuna',
-      text: 'Inácio temia que membros influentes da igreja de Roma interviessem junto às autoridades imperiais para obter seu indulto e privá-lo do testemunho do martírio.'
-    },
-    {
-      id: 2,
-      type: 'Nota Teológica',
-      lemma: 'pão puro de Cristo (καθαρὸς ἄρτος)',
-      text: 'Linguagem marcadamente eucarística que liga o martírio à comunhão com o sacrifício de Cristo, tema recorrente nas sete cartas autênticas de Inácio.'
-    }
-  ]
-};
-
 function createBlankDraft() {
   return {
     id: 'nova-traducao-ips',
@@ -65,7 +24,7 @@ function createBlankDraft() {
     originalTitle: '',
     author: '',
     authorAbnt: '',
-    year: 350,
+    year: '',
     yearDisplay: '',
     period: 'era-patristica',
     language: 'la',
@@ -103,7 +62,7 @@ export function createStudioView({ onPublishCustomWork, onNotify }) {
     } catch {
       // ignore
     }
-    return structuredClone(SAMPLE_DRAFT);
+    return createBlankDraft();
   }
 
   function saveDraft() {
@@ -509,14 +468,6 @@ export function createStudioView({ onPublishCustomWork, onNotify }) {
       saveDraft();
       renderNotesEditor();
       renderPreview();
-    });
-
-    document.getElementById('studio-load-sample')?.addEventListener('click', () => {
-      draft = structuredClone(SAMPLE_DRAFT);
-      activePreviewNote = null;
-      saveDraft();
-      renderAll();
-      onNotify('Exemplo editorial (Inácio de Antioquia — Epístola aos Romanos) carregado.');
     });
 
     document.getElementById('studio-new-blank')?.addEventListener('click', () => {

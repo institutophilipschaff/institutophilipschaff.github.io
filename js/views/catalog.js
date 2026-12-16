@@ -104,13 +104,30 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
 
     if (els.countStatus) {
       const total = works.length;
-      els.countStatus.textContent =
-        visible.length === total
-          ? `Exibindo todas as ${total} obras traduzidas do acervo.`
-          : `Exibindo ${visible.length} de ${total} obras conforme os filtros selecionados.`;
+      if (total === 0) {
+        els.countStatus.textContent = 'Acervo em preparação: 0 obras publicadas no catálogo.';
+      } else {
+        els.countStatus.textContent =
+          visible.length === total
+            ? `Exibindo todas as ${total} obras traduzidas do acervo.`
+            : `Exibindo ${visible.length} de ${total} obras conforme os filtros selecionados.`;
+      }
     }
 
     if (!els.grid) return;
+
+    if (works.length === 0) {
+      els.grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <h3>Acervo em preparação</h3>
+          <p style="max-width:56ch;margin:0.65rem auto 1.25rem;color:var(--text-secondary);">
+            O catálogo está limpo e pronto para receber exclusivamente documentos e traduções validados pela curadoria editorial dos Institutos Philip Schaff.
+          </p>
+          <a href="#estudio" class="btn btn-primary">Preparar tradução no Estúdio do Tradutor</a>
+        </div>
+      `;
+      return;
+    }
 
     if (visible.length === 0) {
       els.grid.innerHTML = `

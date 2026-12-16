@@ -36,7 +36,10 @@ export function createTimelineView({ getWorkById, onOpenReader }) {
 
     if (els.summary) {
       const translatedCount = visible.filter((ev) => ev.workId && getWorkById(ev.workId)).length;
-      els.summary.textContent = `${visible.length} marcos históricos exibidos — ${translatedCount} com edição bilíngue disponível no leitor.`;
+      els.summary.textContent =
+        translatedCount > 0
+          ? `${visible.length} marcos históricos exibidos — ${translatedCount} com edição bilíngue disponível no leitor.`
+          : `${visible.length} marcos históricos de referência. As edições bilíngues serão vinculadas aqui conforme forem validadas no catálogo.`;
     }
 
     if (!els.track) return;
