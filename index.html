@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="editorial" data-font-mode="editorial" data-spacing="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Philip Schaff — Traduções de História da Igreja</title>
+  <meta name="description" content="Acervo editorial acessível e de acesso aberto com traduções bilíngues comentadas de fontes primárias de História da Igreja, notas críticas clicáveis, linha do tempo, citações ABNT e Estúdio do Tradutor." />
+  <meta property="og:title" content="Instituto Philip Schaff — Traduções de História da Igreja" />
+  <meta property="og:description" content="Fontes primárias da História da Igreja em texto paralelo bilíngue, com aparato crítico, 4 temas de acessibilidade, citação ABNT e Estúdio do Tradutor." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://institutophilipschaff.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Tipografia editorial e de alta acessibilidade (suporte a grego politônico, latim e português) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Barra de Acessibilidade com 4 temas, escala de fonte, alta legibilidade e espaçamento -->
+  <aside class="a11y-ribbon" aria-label="Controles de acessibilidade visual e tipográfica">
+    <div class="container a11y-ribbon-inner">
+      <div class="a11y-group" role="group" aria-label="Temas de acessibilidade">
+        <span class="a11y-label">Tema:</span>
+        <div class="theme-switcher">
+          <button type="button" class="theme-btn" data-theme-select="editorial" aria-pressed="true">
+            <span class="theme-swatch swatch-editorial" aria-hidden="true"></span>
+            Papel Editorial
+          </button>
+          <button type="button" class="theme-btn" data-theme-select="sepia" aria-pressed="false">
+            <span class="theme-swatch swatch-sepia" aria-hidden="true"></span>
+            Sépia
+          </button>
+          <button type="button" class="theme-btn" data-theme-select="dark" aria-pressed="false">
+            <span class="theme-swatch swatch-dark" aria-hidden="true"></span>
+            Noturno
+          </button>
+          <button type="button" class="theme-btn" data-theme-select="high-contrast" aria-pressed="false">
+            <span class="theme-swatch swatch-hc" aria-hidden="true"></span>
+            Alto Contraste
+          </button>
+        </div>
+      </div>
+
+      <div class="a11y-group" role="group" aria-label="Tipografia e espaçamento de leitura">
+        <span class="a11y-label">Leitura:</span>
+        <button type="button" class="a11y-tool-btn" id="btn-font-dec" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
+        <button type="button" class="a11y-tool-btn" id="btn-font-reset" aria-label="Restaurar tamanho padrão da fonte" title="Tamanho padrão">
+          <span id="font-scale-readout">100%</span>
+        </button>
+        <button type="button" class="a11y-tool-btn" id="btn-font-inc" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+        <button type="button" class="a11y-tool-btn" id="btn-font-legible" aria-pressed="false" title="Alternar para fonte Atkinson Hyperlegible (alta legibilidade)">
+          Fonte Legível
+        </button>
+        <button type="button" class="a11y-tool-btn" id="btn-spacing-cycle" aria-pressed="false" title="Alternar espaçamento de linha e letras">
+          Espaço: Padrão
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cabeçalho Editorial (Masthead) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalogo" class="brand-link" aria-label="Instituto Philip Schaff — Ir para o início e catálogo">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-name">Instituto Philip Schaff</span>
+          <span class="brand-sub">Traduções de História da Igreja</span>
+        </span>
+      </a>
+
+      <button type="button" class="btn btn-secondary btn-sm mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <a href="#catalogo" class="nav-link" data-nav-view="catalogo" aria-current="page">Catálogo</a>
+        <a href="#linha-do-tempo" class="nav-link" data-nav-view="linha-do-tempo">Linha do Tempo</a>
+        <a href="#leitor/didaque-dois-caminhos" class="nav-link" data-nav-view="leitor">Leitor Imersivo</a>
+        <a href="#estudio" class="nav-link" data-nav-view="estudio">Estúdio do Tradutor</a>
+        <a href="#sobre" class="nav-link" data-nav-view="sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- ===================================================================
+         VIEW 1: INÍCIO & CATÁLOGO FILTRÁVEL POR PERÍODO E IDIOMA
+         =================================================================== -->
+    <section id="view-catalogo" class="view-section is-active" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-editorial">
+          <div class="hero-copy">
+            <span class="kicker">Acervo Crítico &amp; Acesso Aberto</span>
+            <h1 id="hero-heading">Fontes Primárias da História da Igreja em Edições Bilíngues</h1>
+            <p class="hero-lead">
+              Traduções comentadas do grego, latim, alemão e inglês diretamente para a língua portuguesa — com texto paralelo sincronizado, aparato de notas clicáveis, referências ABNT prontas e ferramentas livres para pesquisadores e tradutores.
+            </p>
+            <blockquote class="hero-quote">
+              “O historiador da Igreja deve combinar o rigor científico do crítico com a penetração simpática do crente.”
+              <cite>— Philip Schaff, History of the Christian Church (Vol. I, § 1)</cite>
+            </blockquote>
+            <div class="hero-actions">
+              <a href="#leitor/didaque-dois-caminhos" class="btn btn-primary">Abrir Leitor Bilíngue</a>
+              <a href="#linha-do-tempo" class="btn btn-secondary">Explorar Linha do Tempo</a>
+              <a href="#estudio" class="btn btn-secondary">Estúdio do Tradutor</a>
+            </div>
+            <dl class="hero-metrics" aria-label="Estatísticas do acervo">
+              <div class="metric-item">
+                <dt class="metric-label">Obras Bilíngues</dt>
+                <dd class="metric-value" id="metric-works">8</dd>
+              </div>
+              <div class="metric-item">
+                <dt class="metric-label">Séculos Cobertos</dt>
+                <dd class="metric-value">I–XIX</dd>
+              </div>
+              <div class="metric-item">
+                <dt class="metric-label">Idiomas Originais</dt>
+                <dd class="metric-value" id="metric-languages">4</dd>
+              </div>
+              <div class="metric-item">
+                <dt class="metric-label">Notas Críticas</dt>
+                <dd class="metric-value" id="metric-notes">31</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-figure">
+            <img
+              src="assets/images/editorial-hero-folio.jpg"
+              alt="Códice bilíngue aberto sobre mesa de leitura em linho claro, exibindo colunas paralelas em latim e grego com capitulares rubricadas"
+              width="1400"
+              height="788"
+            />
+            <figcaption>
+              <span>Edições paralelas pensadas para estudo filológico e leitura acessível.</span>
+              <span>WCAG AAA • ABNT</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="section-head" id="catalogo-acervo">
+          <div>
+            <span class="kicker">Biblioteca Digital</span>
+            <h2>Catálogo de Traduções</h2>
+            <p>Filtre por período histórico, idioma original da fonte primária ou pesquise por autor, tema e título.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls" role="search" aria-label="Filtros do catálogo de traduções">
+          <div class="catalog-search-row">
+            <div>
+              <label for="catalog-search" class="field-label">Buscar no acervo</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="input"
+                placeholder="Ex.: Didaquê, Agostinho, homoousios, Lutero, consolo..."
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <label for="catalog-sort" class="field-label">Ordenar por</label>
+              <select id="catalog-sort" class="select">
+                <option value="year-asc">Cronologia (mais antiga → recente)</option>
+                <option value="year-desc">Cronologia (mais recente → antiga)</option>
+                <option value="title-asc">Título (A–Z)</option>
+                <option value="author-asc">Autor (A–Z)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" id="catalog-clear-filters">Limpar filtros</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Filtrar por período histórico">
+              <span class="filter-group-label">Período:</span>
+              <div id="catalog-period-filters" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filtrar por idioma original">
+              <span class="filter-group-label">Idioma original:</span>
+              <div id="catalog-language-filters" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <p id="catalog-count-status" style="margin:0;" aria-live="polite"></p>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: LINHA DO TEMPO INTERATIVA
+         =================================================================== -->
+    <section id="view-linha-do-tempo" class="view-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Cronologia Documental</span>
+            <h2 id="timeline-heading">Linha do Tempo da História da Igreja</h2>
+            <p>Acompanhe a transmissão das fontes cristãs dos Padres Apostólicos à historiografia moderna do século XIX, acessando diretamente as edições bilíngues correspondentes.</p>
+          </div>
+        </div>
+
+        <div class="timeline-filters" id="timeline-filters" role="group" aria-label="Filtrar linha do tempo por período"></div>
+        <p id="timeline-summary" style="color:var(--text-muted);margin-bottom:1.5rem;" aria-live="polite"></p>
+
+        <div class="timeline-track" id="timeline-track"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: LEITOR IMERSIVO BILÍNGUE + NOTAS CLICÁVEIS + ABNT
+         =================================================================== -->
+    <section id="view-leitor" class="view-section" aria-labelledby="reader-section-label">
+      <span id="reader-section-label" class="sr-only">Leitor Imersivo com Texto Paralelo Bilíngue</span>
+      <div class="reader-progress-track" aria-hidden="true">
+        <div class="reader-progress-bar" id="reader-progress-bar"></div>
+      </div>
+
+      <div class="container" style="padding-top:1.25rem;">
+        <div class="reader-toolbar" role="toolbar" aria-label="Controles do leitor imersivo">
+          <div class="reader-toolbar-group">
+            <label for="reader-work-select" class="sr-only">Selecionar obra no leitor</label>
+            <select id="reader-work-select" class="select reader-work-select"></select>
+
+            <div class="segmented-control" role="group" aria-label="Modo de exibição do texto">
+              <button type="button" class="segmented-btn" data-reader-mode="parallel" aria-pressed="true">Paralelo</button>
+              <button type="button" class="segmented-btn" data-reader-mode="translation" aria-pressed="false">Português</button>
+              <button type="button" class="segmented-btn" data-reader-mode="original" aria-pressed="false">Original</button>
+            </div>
+          </div>
+
+          <div class="reader-toolbar-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-notes" aria-pressed="true">Painel de Notas</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-focus-mode" aria-pressed="false">Modo Foco</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-reader-cite">Citar (ABNT)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reader-print">Imprimir</button>
+          </div>
+        </div>
+
+        <div class="reader-layout" id="reader-layout">
+          <article class="reader-paper" id="reader-paper" data-mode="parallel"></article>
+
+          <aside class="notes-panel" aria-labelledby="notes-panel-heading">
+            <div class="notes-panel-header">
+              <div>
+                <h3 id="notes-panel-heading" style="font-size:1.15rem;">Notas Críticas</h3>
+                <span id="notes-panel-count" style="font-size:0.8rem;color:var(--text-muted);"></span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm notes-drawer-close" id="btn-close-notes-panel" aria-label="Ocultar painel de notas">Ocultar</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1rem;">
+              Clique em qualquer marcador numérico <strong>[1]</strong> no texto em português para inspecionar o comentário filológico ou histórico correspondente.
+            </p>
+            <div id="notes-panel-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: ESTÚDIO DO TRADUTOR
+         =================================================================== -->
+    <section id="view-estudio" class="view-section" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Oficina Filológica</span>
+            <h2 id="studio-heading">Estúdio do Tradutor</h2>
+            <p>Prepare novas traduções bilíngues com alinhamento de seções, inserção rápida de caracteres gregos e latinos, notas críticas clicáveis, geração automática de referência ABNT e exportação pronta para submissão ao acervo.</p>
+          </div>
+        </div>
+
+        <div class="studio-actions-bar">
+          <button type="button" class="btn btn-primary btn-sm" id="studio-publish-reader">Abrir e Testar no Leitor Imersivo</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-load-sample">Carregar Exemplo (Inácio)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-new-blank">Novo Rascunho</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-export-json">Exportar JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-export-md">Exportar Markdown</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-import-trigger">Importar JSON</button>
+          <input type="file" id="studio-import-file" accept=".json,application/json" class="sr-only" />
+        </div>
+
+        <div class="studio-grid">
+          <!-- Coluna de Edição -->
+          <div style="display:flex;flex-direction:column;gap:1.35rem;">
+            <div class="studio-panel">
+              <h3 style="margin-bottom:1rem;">1. Metadados Bibliográficos</h3>
+              <form id="studio-meta-form" class="studio-meta-grid" onsubmit="return false;">
+                <div class="studio-field-full">
+                  <label for="studio-title" class="field-label">Título da Edição em Português</label>
+                  <input type="text" id="studio-title" class="input" placeholder="Ex.: Epístola aos Romanos (Cap. IV)" />
+                </div>
+                <div class="studio-field-full">
+                  <label for="studio-originalTitle" class="field-label">Título no Idioma Original</label>
+                  <input type="text" id="studio-originalTitle" class="input" placeholder="Ex.: Πρὸς Ῥωμαίους" />
+                </div>
+                <div>
+                  <label for="studio-author" class="field-label">Autor / Concílio</label>
+                  <input type="text" id="studio-author" class="input" placeholder="Ex.: Inácio de Antioquia" />
+                </div>
+                <div>
+                  <label for="studio-authorAbnt" class="field-label">Entrada de Autor ABNT (opcional)</label>
+                  <input type="text" id="studio-authorAbnt" class="input" placeholder="Ex.: INÁCIO DE ANTIOQUIA" />
+                </div>
+                <div>
+                  <label for="studio-year" class="field-label">Ano aproximado (ordenação)</label>
+                  <input type="number" id="studio-year" class="input" placeholder="110" />
+                </div>
+                <div>
+                  <label for="studio-yearDisplay" class="field-label">Data exibida</label>
+                  <input type="text" id="studio-yearDisplay" class="input" placeholder="Ex.: c. 107–110 d.C." />
+                </div>
+                <div>
+                  <label for="studio-period" class="field-label">Período Histórico</label>
+                  <select id="studio-period" class="select"></select>
+                </div>
+                <div>
+                  <label for="studio-language" class="field-label">Idioma Original</label>
+                  <select id="studio-language" class="select"></select>
+                </div>
+                <div>
+                  <label for="studio-translator" class="field-label">Tradutor(a)</label>
+                  <input type="text" id="studio-translator" class="input" placeholder="Seu nome ou equipe editorial" />
+                </div>
+                <div>
+                  <label for="studio-sourceEdition" class="field-label">Edição Crítica de Referência</label>
+                  <input type="text" id="studio-sourceEdition" class="input" placeholder="Ex.: Holmes (2007), SC, WA..." />
+                </div>
+                <div class="studio-field-full">
+                  <label for="studio-summary" class="field-label">Sinopse Editorial</label>
+                  <textarea id="studio-summary" class="textarea" style="min-height:76px;" placeholder="Breve contextualização histórica e teológica da passagem..."></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div class="studio-panel">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+                <h3>2. Texto Paralelo Bilíngue</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="studio-add-segment">+ Adicionar Seção §</button>
+              </div>
+              <div class="char-helper-bar" id="studio-char-bar" role="toolbar" aria-label="Inserção rápida de caracteres gregos, latinos e alemães"></div>
+              <div id="studio-segments-list"></div>
+            </div>
+
+            <div class="studio-panel">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+                <h3>3. Aparato de Notas Críticas</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="studio-add-note">+ Adicionar Nota</button>
+              </div>
+              <div id="studio-notes-list"></div>
+            </div>
+          </div>
+
+          <!-- Coluna de Prévia em Tempo Real -->
+          <div class="studio-preview-sticky">
+            <div class="studio-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
+                <span class="kicker">Prévia ao Vivo</span>
+                <span class="badge">Salvo automaticamente</span>
+              </div>
+              <p id="studio-word-stats" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;"></p>
+
+              <div id="studio-preview-content"></div>
+              <div id="studio-preview-note-box" hidden aria-live="polite"></div>
+
+              <div class="editorial-rule" aria-hidden="true"><span>§</span></div>
+
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                  <h4>Prévia da Citação ABNT (NBR 6023)</h4>
+                  <button type="button" class="btn btn-secondary btn-sm" id="studio-copy-abnt">Copiar</button>
+                </div>
+                <div class="abnt-output-card" id="studio-preview-abnt" style="font-size:0.88rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: SOBRE O INSTITUTO PHILIP SCHAFF
+         =================================================================== -->
+    <section id="view-sobre" class="view-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="kicker">Missão Editorial</span>
+            <h2 id="about-heading" style="margin-top:0.5rem;margin-bottom:1rem;">Sobre o Instituto Philip Schaff</h2>
+            <p style="font-family:var(--active-reading-font);font-size:1.12rem;color:var(--text-secondary);">
+              Inspirado pelo legado intelectual do historiador suíço-americano <strong>Philip Schaff (1819–1893)</strong> — autor da monumental <em>History of the Christian Church</em> e editor de <em>The Creeds of Christendom</em> e da coleção <em>Nicene and Post-Nicene Fathers</em> —, o Instituto Philip Schaff dedica-se a tornar acessíveis, em língua portuguesa, as fontes primárias fundamentais da história do cristianismo.
+            </p>
+            <p style="color:var(--text-secondary);">
+              Nosso compromisso é oferecer edições digitais gratuitas, transparentes quanto aos manuscritos e edições críticas de referência, concebidas com rigor filológico e acessibilidade universal desde o primeiro rascunho.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
+              <a href="#catalogo" class="btn btn-primary">Explorar o Catálogo</a>
+              <a href="https://github.com/institutophilipschaff/institutophilipschaff.github.io" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Repositório no GitHub</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <img
+              src="assets/images/scriptorium-engraving.jpg"
+              alt="Gravura clássica em bico de pena representando uma biblioteca teológica histórica europeia com escrivaninha de estudos, livros encadernados e janelas ogivais"
+              width="1400"
+              height="1050"
+            />
+            <figcaption>
+              <span>Tradição documental aliada à publicação digital aberta.</span>
+              <span>CC BY-SA 4.0</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="about-principles">
+          <article class="principle-card">
+            <h3>Fidelidade às Fontes</h3>
+            <p style="color:var(--text-secondary);margin:0;">
+              Cada tradução é apresentada em paralelo ao texto original (grego, latim, alemão ou inglês), permitindo conferência lexical imediata e notas filológicas abertas.
+            </p>
+          </article>
+          <article class="principle-card">
+            <h3>Acessibilidade Universal</h3>
+            <p style="color:var(--text-secondary);margin:0;">
+              Quatro temas contrastados (incluindo Alto Contraste AAA), fonte Atkinson Hyperlegible, ajuste de espaçamento para dislexia, semântica rigorosa e navegação completa por teclado.
+            </p>
+          </article>
+          <article class="principle-card">
+            <h3>Padrão Acadêmico ABNT</h3>
+            <p style="color:var(--text-secondary);margin:0;">
+              Todas as obras geram automaticamente referências formatadas segundo a ABNT NBR 6023:2018, citações no texto (NBR 10520) e registros BibTeX.
+            </p>
+          </article>
+          <article class="principle-card">
+            <h3>Colaboração Aberta</h3>
+            <p style="color:var(--text-secondary);margin:0;">
+              Pesquisadores podem redigir e validar novas edições bilíngues diretamente no Estúdio do Tradutor, exportando arquivos JSON/Markdown prontos para contribuição.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);">Instituto Philip Schaff</strong>
+          <p style="margin-top:0.5rem;max-width:44ch;font-size:0.9rem;">
+            Projeto editorial sem fins lucrativos dedicado à tradução, preservação e acesso aberto de fontes primárias da História da Igreja em português.
+          </p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#catalogo">Catálogo de Traduções</a></li>
+            <li><a href="#linha-do-tempo">Linha do Tempo</a></li>
+            <li><a href="#leitor/didaque-dois-caminhos">Leitor Imersivo Bilíngue</a></li>
+            <li><a href="#estudio">Estúdio do Tradutor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Padrões &amp; Código Aberto</h4>
+          <ul class="footer-links">
+            <li><a href="#sobre">Política Editorial &amp; Licença</a></li>
+            <li><a href="https://github.com/institutophilipschaff/institutophilipschaff.github.io" target="_blank" rel="noopener noreferrer">GitHub do Projeto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Textos originais históricos em Domínio Público. Traduções e notas sob licença CC BY-SA 4.0.</span>
+        <span>Publicado via GitHub Pages • Acessibilidade WCAG AA/AAA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Acessível de Citação ABNT (NBR 6023:2018) -->
+  <div class="modal-backdrop" id="abnt-modal" role="dialog" aria-modal="true" aria-labelledby="abnt-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="kicker">Norma ABNT NBR 6023:2018</span>
+          <h3 id="abnt-modal-title" style="margin-top:0.25rem;">Citação Bibliográfica</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="abnt-modal-close" aria-label="Fechar janela de citação">Fechar ✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Formatos de citação">
+        <button type="button" class="modal-tab" role="tab" id="abnt-tab-full" data-abnt-tab="full" aria-selected="true" aria-controls="abnt-panel-full">Referência ABNT</button>
+        <button type="button" class="modal-tab" role="tab" id="abnt-tab-intext" data-abnt-tab="intext" aria-selected="false" aria-controls="abnt-panel-intext">No Texto (NBR 10520)</button>
+        <button type="button" class="modal-tab" role="tab" id="abnt-tab-bibtex" data-abnt-tab="bibtex" aria-selected="false" aria-controls="abnt-panel-bibtex">BibTeX</button>
+      </div>
+
+      <div id="abnt-panel-full" data-abnt-panel="full" role="tabpanel" aria-labelledby="abnt-tab-full">
+        <div class="abnt-output-card" id="abnt-full-output"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="abnt-copy-full-rich">Copiar Formatada (Word / Docs)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="abnt-copy-full-plain">Copiar Texto Simples</button>
+        </div>
+      </div>
+
+      <div id="abnt-panel-intext" data-abnt-panel="intext" role="tabpanel" aria-labelledby="abnt-tab-intext" hidden>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">Chamada entre parênteses:</p>
+        <div class="abnt-output-card"><code id="abnt-intext-parenthetical"></code></div>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">Chamada narrativa:</p>
+        <div class="abnt-output-card"><span id="abnt-intext-narrative"></span></div>
+        <button type="button" class="btn btn-primary btn-sm" id="abnt-copy-intext">Copiar Chamada</button>
+      </div>
+
+      <div id="abnt-panel-bibtex" data-abnt-panel="bibtex" role="tabpanel" aria-labelledby="abnt-tab-bibtex" hidden>
+        <pre class="abnt-code-block" id="abnt-bibtex-output"></pre>
+        <button type="button" class="btn btn-primary btn-sm" id="abnt-copy-bibtex">Copiar BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regiões ARIA Live para notificações acessíveis -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
