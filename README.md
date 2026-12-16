@@ -1,4 +1,4 @@
-# Instituto Philip Schaff — Traduções de História da Igreja
+# Institutos Philip Schaff
 
 Site editorial, bilíngue e acessível de acesso aberto dedicado a fontes primárias da História da Igreja em língua portuguesa.
 

@@ -56,7 +56,7 @@ export function generateAbntCitations(work, options = {}) {
   const url = `${SITE_BASE_URL}/#leitor/${encodeURIComponent(work.id || 'rascunho')}`;
   const authorEntry = deriveAbntAuthor(work);
   const inTextAuthor = deriveInTextAuthor(work);
-  const translator = work.translator || 'Equipe Editorial do Instituto Philip Schaff';
+  const translator = work.translator || 'Equipe Editorial dos Institutos Philip Schaff';
   const { main, sub } = splitTitleSubtitle(work.title || 'Sem título');
 
   const titleHtml = sub
@@ -69,14 +69,14 @@ export function generateAbntCitations(work, options = {}) {
   const fullHtml =
     `${escapeHtml(authorEntry)}. ${titleHtml}. ` +
     `Tradução bilíngue e notas críticas: ${escapeHtml(translator)}. ` +
-    `<em>Instituto Philip Schaff: Traduções de História da Igreja</em>, ${pubYear}${escapeHtml(originalInfo)}. ` +
+    `<em>Institutos Philip Schaff</em>, ${pubYear}${escapeHtml(originalInfo)}. ` +
     `Disponível em: &lt;<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>&gt;. ` +
     `Acesso em: ${escapeHtml(accessDate)}.`;
 
   const fullPlain =
     `${authorEntry}. ${titlePlain}. ` +
     `Tradução bilíngue e notas críticas: ${translator}. ` +
-    `Instituto Philip Schaff: Traduções de História da Igreja, ${pubYear}${originalInfo}. ` +
+    `Institutos Philip Schaff, ${pubYear}${originalInfo}. ` +
     `Disponível em: ${url}. Acesso em: ${accessDate}.`;
 
   const firstSeg = work.segments && work.segments[0] ? work.segments[0].num : '1';
@@ -89,7 +89,7 @@ export function generateAbntCitations(work, options = {}) {
     `  author       = {${authorEntry}},`,
     `  title        = {${titlePlain}},`,
     `  translator   = {${translator}},`,
-    `  howpublished = {Instituto Philip Schaff: Traduções de História da Igreja},`,
+    `  howpublished = {Institutos Philip Schaff},`,
     `  year         = {${pubYear}},`,
     `  note         = {Fonte original: ${work.yearDisplay || 's.d.'}. Acesso em: ${accessDate}},`,
     `  url          = {${url}}`,

@@ -134,7 +134,7 @@ export const TIMELINE_EVENTS = [
     periodLabel: 'Era Moderna',
     title: 'Philip Schaff publica History of the Christian Church',
     location: 'Mercersburg / Nova York',
-    description: 'Marco da historiografia eclesiástica moderna. Ao lado de The Creeds of Christendom e da série Nicene and Post-Nicene Fathers, inspira o compromisso editorial do Instituto Philip Schaff.',
+    description: 'Marco da historiografia eclesiástica moderna. Ao lado de The Creeds of Christendom e da série Nicene and Post-Nicene Fathers, inspira o compromisso editorial dos Institutos Philip Schaff.',
     workId: 'schaff-historia-igreja-prefacio'
   }
 ];

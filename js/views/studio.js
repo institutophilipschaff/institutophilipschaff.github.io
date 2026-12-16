@@ -139,7 +139,7 @@ export function createStudioView({ onPublishCustomWork, onNotify }) {
       languageLabel: langObj ? langObj.label : draft.language,
       translator: draft.translator?.trim() || 'Tradutor Colaborador',
       sourceEdition: draft.sourceEdition?.trim() || 'Preparado no Estúdio do Tradutor (IPS)',
-      summary: draft.summary?.trim() || 'Edição bilíngue preparada no Estúdio do Tradutor do Instituto Philip Schaff.',
+      summary: draft.summary?.trim() || 'Edição bilíngue preparada no Estúdio do Tradutor dos Institutos Philip Schaff.',
       tags: ['Estúdio do Tradutor'],
       isCustom: true,
       segments: draft.segments.map((s, idx) => ({

@@ -140,7 +140,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             </div>
             <div>
               <span class="reader-meta-label">Tradução e Notas</span>
-              <span>${escapeHtml(work.translator || 'Equipe Editorial do Instituto Philip Schaff')}</span>
+              <span>${escapeHtml(work.translator || 'Equipe Editorial dos Institutos Philip Schaff')}</span>
             </div>
             <div>
               <span class="reader-meta-label">Fonte de Referência</span>

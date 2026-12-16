@@ -1,5 +1,5 @@
 /**
- * Corpus editorial do Instituto Philip Schaff — Traduções de História da Igreja
+ * Corpus editorial dos Institutos Philip Schaff — Traduções de História da Igreja
  * Fontes primárias em domínio público com traduções originais em português,
  * aparato crítico bilíngue e metadados bibliográficos compatíveis com ABNT NBR 6023:2018.
  */
@@ -33,7 +33,7 @@ export const CORPUS_WORKS = [
     period: 'igreja-primitiva',
     language: 'grc',
     languageLabel: 'Grego Koiné',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto grego segundo o Códice Hierosolymitanus (H54), editado por F. X. Funk & K. Bihlmeyer.',
     summary: 'O mais antigo manual catequético e litúrgico preservado fora do Novo Testamento, inaugurando a tradição moral dos "Dois Caminhos" — o da vida e o da morte.',
     tags: ['Padres Apostólicos', 'Catequese', 'Ética Cristã', 'Liturgia'],
@@ -106,7 +106,7 @@ export const CORPUS_WORKS = [
     period: 'igreja-primitiva',
     language: 'grc',
     languageLabel: 'Grego Koiné',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto crítico segundo H. I. Marrou (Sources Chrétiennes 33bis) e B. Ehrman (Loeb Classical Library).',
     summary: 'Uma das joias literárias da apologética antiga: descreve o paradoxo da existência cristã no Império Romano, comparando os cristãos no mundo à alma no corpo.',
     tags: ['Apologética', 'Identidade Cristã', 'Império Romano', 'Patrística Grega'],
@@ -179,7 +179,7 @@ export const CORPUS_WORKS = [
     period: 'era-patristica',
     language: 'grc',
     languageLabel: 'Grego Patrístico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto grego segundo R. W. Thomson (Oxford Early Christian Texts, 1971) e C. Kannengiesser (SC 199).',
     summary: 'Tratado clássico da cristologia patrística no qual o jovem diácono de Alexandria expõe por que o Criador assumiu a natureza humana para vencer a corrupção e a morte.',
     tags: ['Cristologia', 'Soteriologia', 'Theosis', 'Alexandria'],
@@ -235,7 +235,7 @@ export const CORPUS_WORKS = [
     period: 'era-patristica',
     language: 'grc',
     languageLabel: 'Grego Patrístico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto grego recebido dos Atos de Calcedônia (451), conforme Philip Schaff, The Creeds of Christendom, vol. II.',
     summary: 'O credo trinitário ecumênico mais amplamente confessado em toda a cristandade, definindo a consubstancialidade do Filho (homoousios) e a plena divindade do Espírito Santo.',
     tags: ['Credos', 'Trindade', 'Concílios Ecumênicos', 'Homoousios'],
@@ -296,7 +296,7 @@ export const CORPUS_WORKS = [
     period: 'era-patristica',
     language: 'la',
     languageLabel: 'Latim Eclesiástico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto latino conforme a edição crítica de James J. O’Donnell (Oxford University Press, 1992).',
     summary: 'Duas das passagens mais célebres da literatura ocidental: a invocação inicial sobre o coração inquieto e o hino da memória em que Agostinho contempla a "Beleza tão antiga e tão nova".',
     tags: ['Autobiografia Espiritual', 'Patrística Latina', 'Graça', 'Filosofia Cristã'],
@@ -363,7 +363,7 @@ export const CORPUS_WORKS = [
     period: 'idade-media',
     language: 'la',
     languageLabel: 'Latim Eclesiástico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto latino da edição crítica de F. S. Schmitt, Sancti Anselmi Opera Omnia, vol. I (1938).',
     summary: 'Obra fundacional da escolástica medieval escrita em forma de oração meditativa, onde Anselmo formula o lema "fides quaerens intellectum" e o célebre argumento ontológico.',
     tags: ['Escolástica', 'Teologia Filosófica', 'Oração', 'Idade Média'],
@@ -425,7 +425,7 @@ export const CORPUS_WORKS = [
     period: 'reforma',
     language: 'la',
     languageLabel: 'Latim Eclesiástico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto latino segundo a Edição de Weimar (D. Martin Luthers Werke, WA 1, 233–238).',
     summary: 'As teses acadêmicas redigidas em Wittenberg que convocavam um debate sobre a penitência cristã e o comércio de indulgências, precipitando a Reforma Protestante.',
     tags: ['Reforma Protestante', 'Penitência', 'Wittenberg', 'Indulgências'],
@@ -486,7 +486,7 @@ export const CORPUS_WORKS = [
     period: 'reforma',
     language: 'la',
     languageLabel: 'Latim Eclesiástico',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto latino segundo a edição crítica Opera Selecta, vol. III (P. Barth & W. Niesel, Munique, 1928).',
     summary: 'O célebre parágrafo inaugural da edição definitiva de Genebra (1559), que articula a inseparável correlação epistemológica e espiritual entre o conhecimento de Deus e o autoconhecimento humano.',
     tags: ['Reforma Protestante', 'Teologia Reformada', 'Genebra', 'Epistemologia'],
@@ -547,7 +547,7 @@ export const CORPUS_WORKS = [
     period: 'reforma',
     language: 'de',
     languageLabel: 'Alemão',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Texto alemão original da edição do Palatinado (Heidelberg, 1563), confrontado com Philip Schaff, The Creeds of Christendom, vol. III.',
     summary: 'Um dos documentos confessionais mais pastorais e calorosos da Reforma, abrindo com a célebre pergunta sobre o único consolo na vida e na morte e a tríplice estrutura de miséria, redenção e gratidão.',
     tags: ['Catecismos', 'Reforma Protestante', 'Pastoral', 'Palatinado'],
@@ -609,9 +609,9 @@ export const CORPUS_WORKS = [
     period: 'era-moderna',
     language: 'en',
     languageLabel: 'Inglês',
-    translator: 'Equipe Editorial do Instituto Philip Schaff',
+    translator: 'Equipe Editorial dos Institutos Philip Schaff',
     sourceEdition: 'Philip Schaff, History of the Christian Church, vol. I: Apostolic Christianity (nova edição revisada, New York: Charles Scribner’s Sons, 1882), § 1.',
-    summary: 'O manifesto historiográfico do próprio Philip Schaff, patrono intelectual do Instituto: o estudo histórico da Igreja como disciplina científica, ecumênica e espiritualmente edificante.',
+    summary: 'O manifesto historiográfico do próprio Philip Schaff, patrono intelectual dos Institutos: o estudo histórico da Igreja como disciplina científica, ecumênica e espiritualmente edificante.',
     tags: ['Historiografia', 'Philip Schaff', 'Ecumenismo Histórico', 'Método'],
     featured: true,
     segments: [
@@ -653,7 +653,7 @@ export const CORPUS_WORKS = [
         id: 3,
         type: 'Nota Metodológica',
         lemma: 'rigor científico do crítico',
-        text: 'Esta síntese define a linha editorial do Instituto Philip Schaff: fidelidade filológica às fontes primárias nas línguas originais, transparência no aparato crítico e abertura ecumênica a toda a tradição cristã.'
+        text: 'Esta síntese define a linha editorial dos Institutos Philip Schaff: fidelidade filológica às fontes primárias nas línguas originais, transparência no aparato crítico e abertura ecumênica a toda a tradição cristã.'
       },
       {
         id: 4,
