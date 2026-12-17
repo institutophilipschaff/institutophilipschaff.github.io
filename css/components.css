@@ -582,34 +582,6 @@ body.drawer-open {
   color: #000000;
 }
 
-.carousel-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.15rem;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1.5px solid var(--border-strong);
-  background: transparent;
-  transition: width var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.carousel-dot:hover {
-  border-color: var(--accent-primary);
-}
-
-.carousel-dot[aria-selected="true"] {
-  width: 26px;
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-}
-
 @media (max-width: 560px) {
   .quote-carousel-stage {
     grid-template-columns: 36px minmax(0, 1fr) 36px;

@@ -284,24 +284,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const track = document.getElementById('quote-carousel-track');
     const prevBtn = document.getElementById('carousel-prev');
     const nextBtn = document.getElementById('carousel-next');
-    const counter = document.getElementById('carousel-counter');
-    const dots = Array.from(document.querySelectorAll('#carousel-dots [data-slide-to]'));
-    if (!carousel || !track || !dots.length) return;
+    if (!carousel || !track) return;
 
-    const total = dots.length;
-    const INTERVAL_MS = 6000;
+    const slides = track.querySelectorAll('.quote-slide');
+    const total = slides.length;
+    if (total < 2) return;
+
+    const INTERVAL_MS = 5500;
     let current = 0;
     let timerId = null;
-    let isPaused = false;
     let touchStartX = null;
 
     function goTo(index) {
       current = ((index % total) + total) % total;
       track.style.transform = `translateX(-${current * 100}%)`;
-      if (counter) counter.textContent = `${current + 1} / ${total}`;
-      dots.forEach((dot, i) => {
-        dot.setAttribute('aria-selected', String(i === current));
-      });
     }
 
     function stopAuto() {
@@ -313,10 +309,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startAuto() {
       stopAuto();
-      if (isPaused || document.hidden) return;
+      if (document.hidden) return;
       timerId = setInterval(() => {
         const homeActive = document.getElementById('view-inicio')?.classList.contains('is-active');
-        if (homeActive && !isPaused && !document.hidden) {
+        if (homeActive && !document.hidden) {
           goTo(current + 1);
         }
       }, INTERVAL_MS);
@@ -332,13 +328,6 @@ document.addEventListener('DOMContentLoaded', () => {
       startAuto();
     });
 
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        goTo(Number(dot.getAttribute('data-slide-to')));
-        startAuto();
-      });
-    });
-
     carousel.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -347,25 +336,6 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         goTo(current + 1);
-        startAuto();
-      }
-    });
-
-    carousel.addEventListener('mouseenter', () => {
-      isPaused = true;
-      stopAuto();
-    });
-    carousel.addEventListener('mouseleave', () => {
-      isPaused = false;
-      startAuto();
-    });
-    carousel.addEventListener('focusin', () => {
-      isPaused = true;
-      stopAuto();
-    });
-    carousel.addEventListener('focusout', (e) => {
-      if (!carousel.contains(e.relatedTarget)) {
-        isPaused = false;
         startAuto();
       }
     });
