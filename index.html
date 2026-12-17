@@ -23,48 +23,6 @@
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-  <!-- Barra de Acessibilidade com 4 temas, escala de fonte, alta legibilidade e espaçamento -->
-  <aside class="a11y-ribbon" aria-label="Controles de acessibilidade visual e tipográfica">
-    <div class="container a11y-ribbon-inner">
-      <div class="a11y-group" role="group" aria-label="Temas de acessibilidade">
-        <span class="a11y-label">Tema:</span>
-        <div class="theme-switcher">
-          <button type="button" class="theme-btn" data-theme-select="editorial" aria-pressed="true">
-            <span class="theme-swatch swatch-editorial" aria-hidden="true"></span>
-            Papel Editorial
-          </button>
-          <button type="button" class="theme-btn" data-theme-select="sepia" aria-pressed="false">
-            <span class="theme-swatch swatch-sepia" aria-hidden="true"></span>
-            Sépia
-          </button>
-          <button type="button" class="theme-btn" data-theme-select="dark" aria-pressed="false">
-            <span class="theme-swatch swatch-dark" aria-hidden="true"></span>
-            Noturno
-          </button>
-          <button type="button" class="theme-btn" data-theme-select="high-contrast" aria-pressed="false">
-            <span class="theme-swatch swatch-hc" aria-hidden="true"></span>
-            Alto Contraste
-          </button>
-        </div>
-      </div>
-
-      <div class="a11y-group" role="group" aria-label="Tipografia e espaçamento de leitura">
-        <span class="a11y-label">Leitura:</span>
-        <button type="button" class="a11y-tool-btn" id="btn-font-dec" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
-        <button type="button" class="a11y-tool-btn" id="btn-font-reset" aria-label="Restaurar tamanho padrão da fonte" title="Tamanho padrão">
-          <span id="font-scale-readout">100%</span>
-        </button>
-        <button type="button" class="a11y-tool-btn" id="btn-font-inc" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
-        <button type="button" class="a11y-tool-btn" id="btn-font-legible" aria-pressed="false" title="Alternar para fonte Atkinson Hyperlegible (alta legibilidade)">
-          Fonte Legível
-        </button>
-        <button type="button" class="a11y-tool-btn" id="btn-spacing-cycle" aria-pressed="false" title="Alternar espaçamento de linha e letras">
-          Espaço: Padrão
-        </button>
-      </div>
-    </div>
-  </aside>
-
   <!-- Cabeçalho Editorial (Masthead) -->
   <header class="site-header">
     <div class="container header-inner">
@@ -75,10 +33,6 @@
         </span>
       </a>
 
-      <button type="button" class="btn btn-secondary btn-sm mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="primary-nav">
-        Menu
-      </button>
-
       <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
         <a href="#catalogo" class="nav-link" data-nav-view="catalogo" aria-current="page">Catálogo</a>
         <a href="#linha-do-tempo" class="nav-link" data-nav-view="linha-do-tempo">Linha do Tempo</a>
@@ -86,6 +40,85 @@
         <a href="#estudio" class="nav-link" data-nav-view="estudio">Estúdio do Tradutor</a>
         <a href="#sobre" class="nav-link" data-nav-view="sobre">Sobre</a>
       </nav>
+
+      <div class="header-actions">
+        <div class="a11y-menu-wrap">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm a11y-menu-trigger"
+            id="btn-a11y-menu"
+            aria-expanded="false"
+            aria-controls="a11y-menu-panel"
+            aria-haspopup="dialog"
+            aria-label="Abrir menu de tema e acessibilidade"
+          >
+            <span class="a11y-trigger-glyph" aria-hidden="true">Aa</span>
+            <span class="a11y-trigger-text">Acessibilidade</span>
+          </button>
+
+          <div
+            class="a11y-menu-panel"
+            id="a11y-menu-panel"
+            role="dialog"
+            aria-label="Aparência e acessibilidade"
+            hidden
+          >
+            <div class="a11y-menu-head">
+              <h4>Aparência e Leitura</h4>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-a11y-close" aria-label="Fechar menu de acessibilidade">✕</button>
+            </div>
+
+            <div class="a11y-menu-section" role="group" aria-label="Temas de acessibilidade">
+              <span class="a11y-label">Tema</span>
+              <div class="theme-switcher">
+                <button type="button" class="theme-btn" data-theme-select="editorial" aria-pressed="true">
+                  <span class="theme-swatch swatch-editorial" aria-hidden="true"></span>
+                  Papel Editorial
+                </button>
+                <button type="button" class="theme-btn" data-theme-select="sepia" aria-pressed="false">
+                  <span class="theme-swatch swatch-sepia" aria-hidden="true"></span>
+                  Sépia
+                </button>
+                <button type="button" class="theme-btn" data-theme-select="dark" aria-pressed="false">
+                  <span class="theme-swatch swatch-dark" aria-hidden="true"></span>
+                  Noturno
+                </button>
+                <button type="button" class="theme-btn" data-theme-select="high-contrast" aria-pressed="false">
+                  <span class="theme-swatch swatch-hc" aria-hidden="true"></span>
+                  Alto Contraste
+                </button>
+              </div>
+            </div>
+
+            <div class="a11y-menu-section" role="group" aria-label="Tamanho da fonte">
+              <span class="a11y-label">Tamanho da fonte</span>
+              <div class="a11y-scale-row">
+                <button type="button" class="a11y-tool-btn" id="btn-font-dec" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
+                <button type="button" class="a11y-tool-btn" id="btn-font-reset" aria-label="Restaurar tamanho padrão da fonte" title="Tamanho padrão">
+                  <span id="font-scale-readout">100%</span>
+                </button>
+                <button type="button" class="a11y-tool-btn" id="btn-font-inc" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+              </div>
+            </div>
+
+            <div class="a11y-menu-section" role="group" aria-label="Tipografia e espaçamento de leitura">
+              <span class="a11y-label">Tipografia e espaçamento</span>
+              <div class="a11y-reading-row">
+                <button type="button" class="a11y-tool-btn" id="btn-font-legible" aria-pressed="false" title="Alternar para fonte Atkinson Hyperlegible (alta legibilidade)">
+                  Fonte Legível
+                </button>
+                <button type="button" class="a11y-tool-btn" id="btn-spacing-cycle" aria-pressed="false" title="Alternar espaçamento de linha e letras">
+                  Espaço: Padrão
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
     </div>
   </header>
 
