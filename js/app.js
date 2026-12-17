@@ -278,6 +278,122 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Carrossel de citações sobre a importância da história da Igreja (página inicial)
+  function initHomeQuoteCarousel() {
+    const carousel = document.getElementById('home-quote-carousel');
+    const track = document.getElementById('quote-carousel-track');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const counter = document.getElementById('carousel-counter');
+    const dots = Array.from(document.querySelectorAll('#carousel-dots [data-slide-to]'));
+    if (!carousel || !track || !dots.length) return;
+
+    const total = dots.length;
+    const INTERVAL_MS = 6000;
+    let current = 0;
+    let timerId = null;
+    let isPaused = false;
+    let touchStartX = null;
+
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      if (counter) counter.textContent = `${current + 1} / ${total}`;
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-selected', String(i === current));
+      });
+    }
+
+    function stopAuto() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (isPaused || document.hidden) return;
+      timerId = setInterval(() => {
+        const homeActive = document.getElementById('view-inicio')?.classList.contains('is-active');
+        if (homeActive && !isPaused && !document.hidden) {
+          goTo(current + 1);
+        }
+      }, INTERVAL_MS);
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      startAuto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      startAuto();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(Number(dot.getAttribute('data-slide-to')));
+        startAuto();
+      });
+    });
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+        startAuto();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(current + 1);
+        startAuto();
+      }
+    });
+
+    carousel.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAuto();
+    });
+    carousel.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAuto();
+    });
+    carousel.addEventListener('focusin', () => {
+      isPaused = true;
+      stopAuto();
+    });
+    carousel.addEventListener('focusout', (e) => {
+      if (!carousel.contains(e.relatedTarget)) {
+        isPaused = false;
+        startAuto();
+      }
+    });
+
+    carousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0]?.clientX ?? null;
+    }, { passive: true });
+    carousel.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        goTo(dx < 0 ? current + 1 : current - 1);
+        startAuto();
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    goTo(0);
+    startAuto();
+  }
+
+  initHomeQuoteCarousel();
+
   window.addEventListener('hashchange', () => applyRoute({ focusContent: true }));
   applyRoute();
 });

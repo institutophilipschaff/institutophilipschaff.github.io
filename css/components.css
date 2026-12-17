@@ -472,6 +472,156 @@ body.drawer-open {
   margin-top: 1.5rem;
 }
 
+/* ---------- Carrossel de Citações (Página Inicial) ---------- */
+.quote-carousel {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  padding: clamp(1.35rem, 3vw, 2.1rem) clamp(1.1rem, 3vw, 2rem);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  border-top: 3px solid var(--accent-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+}
+
+[data-theme="high-contrast"] .quote-carousel {
+  border: 2px solid #FFFFFF;
+  border-top: 3px solid #FFD60A;
+}
+
+.quote-carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.carousel-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quote-carousel-stage {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.35rem);
+}
+
+.quote-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.quote-carousel-track {
+  display: flex;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.quote-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  margin: 0;
+  padding-inline: 0.25rem;
+  text-align: center;
+}
+
+.quote-slide blockquote {
+  margin: 0 auto 0.85rem;
+  max-width: 58ch;
+  font-family: var(--active-reading-font);
+  font-size: clamp(1.12rem, calc(0.98rem + 0.65vw), 1.42rem);
+  line-height: var(--reading-line-height);
+  letter-spacing: var(--reading-letter-spacing);
+  word-spacing: var(--reading-word-spacing);
+  color: var(--text-primary);
+}
+
+.quote-slide blockquote p {
+  margin: 0;
+}
+
+.quote-slide figcaption {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.carousel-arrow:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+[data-theme="high-contrast"] .carousel-arrow {
+  border-width: 2px;
+  border-color: #FFFFFF;
+  background: #000000;
+  color: #FFFFFF;
+}
+
+[data-theme="high-contrast"] .carousel-arrow:hover {
+  background: #FFD60A;
+  border-color: #FFD60A;
+  color: #000000;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  transition: width var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.carousel-dot:hover {
+  border-color: var(--accent-primary);
+}
+
+.carousel-dot[aria-selected="true"] {
+  width: 26px;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+@media (max-width: 560px) {
+  .quote-carousel-stage {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 0.45rem;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 .hero-figure {
   margin: 0;
   background: var(--bg-surface);
