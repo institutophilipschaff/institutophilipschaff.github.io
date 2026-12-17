@@ -18,7 +18,9 @@ Site editorial, bilíngue e acessível de acesso aberto dedicado às obras de Ph
 ├── index.html
 ├── .nojekyll
 ├── assets/
-│   ├── favicon.svg
+│   ├── favicon.png
+│   ├── logo-ips.png
+│   ├── documents/
 │   └── images/
 ├── css/
 │   ├── tokens.css
