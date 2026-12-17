@@ -3,8 +3,8 @@
  * Instituto Philip Schaff — Traduções de História da Igreja
  */
 
-import { PERIODS } from '../data/corpus.js';
-import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js';
+import { PERIODS } from '../data/corpus.js?v=20261217f';
+import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js?v=20261217f';
 
 export function formatTranslationWithNotes(text, notes = [], prefix = 'reader') {
   const escaped = escapeHtml(text || '');
@@ -131,7 +131,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             <span class="kicker">Leitor Bilíngue</span>
             <h2 style="margin-top:0.5rem;">Nenhuma obra carregada no momento</h2>
             <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
-              Selecione uma obra disponível no catálogo dos Institutos Philip Schaff para iniciar a leitura em texto paralelo bilíngue.
+              Selecione uma obra disponível no catálogo do Instituto Philip Schaff para iniciar a leitura em texto paralelo bilíngue.
             </p>
             <a href="#catalogo" class="btn btn-primary">Voltar ao Catálogo</a>
           </div>
@@ -174,7 +174,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             </div>
             <div>
               <span class="reader-meta-label">Tradução e Notas</span>
-              <span>${escapeHtml(work.translator || 'Equipe Editorial dos Institutos Philip Schaff')}</span>
+              <span>${escapeHtml(work.translator || 'Equipe Editorial do Instituto Philip Schaff')}</span>
             </div>
             <div>
               <span class="reader-meta-label">Fonte de Referência</span>

@@ -2,8 +2,8 @@
  * Visão do Catálogo Filtravel por Período e Idioma — Instituto Philip Schaff
  */
 
-import { PERIODS, LANGUAGES } from '../data/corpus.js';
-import { escapeHtml } from '../utils/abnt.js';
+import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261217f';
+import { escapeHtml } from '../utils/abnt.js?v=20261217f';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
   const state = {
@@ -20,14 +20,15 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
     periodFilters: document.getElementById('catalog-period-filters'),
     languageFilters: document.getElementById('catalog-language-filters'),
     countStatus: document.getElementById('catalog-count-status'),
-    grid: document.getElementById('catalog-grid'),
-    metricWorks: document.getElementById('metric-works'),
-    metricNotes: document.getElementById('metric-notes'),
-    metricLanguages: document.getElementById('metric-languages')
+    grid: document.getElementById('catalog-grid')
   };
 
   function getPeriodLabel(periodId) {
     return PERIODS.find((p) => p.id === periodId)?.short || periodId;
+  }
+
+  function normalizeSearch(value) {
+    return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   }
 
   function renderFilterChips() {
@@ -53,13 +54,13 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
   }
 
   function filterAndSort(works) {
-    const q = state.query.trim().toLowerCase();
+    const q = normalizeSearch(state.query.trim());
 
     const filtered = works.filter((w) => {
       if (state.period !== 'all' && w.period !== state.period) return false;
       if (state.language !== 'all' && w.language !== state.language) return false;
       if (q) {
-        const haystack = [
+        const haystack = normalizeSearch([
           w.title,
           w.originalTitle,
           w.author,
@@ -67,9 +68,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
           w.yearDisplay,
           w.languageLabel,
           ...(w.tags || [])
-        ]
-          .join(' ')
-          .toLowerCase();
+        ].join(' '));
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -83,21 +82,8 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
     });
   }
 
-  function updateMetrics(works) {
-    if (els.metricWorks) els.metricWorks.textContent = String(works.length);
-    if (els.metricNotes) {
-      const totalNotes = works.reduce((acc, w) => acc + (w.notes ? w.notes.length : 0), 0);
-      els.metricNotes.textContent = String(totalNotes);
-    }
-    if (els.metricLanguages) {
-      const langs = new Set(works.map((w) => w.language));
-      els.metricLanguages.textContent = String(langs.size);
-    }
-  }
-
   function render() {
     const works = getAllWorks();
-    updateMetrics(works);
     renderFilterChips();
 
     const visible = filterAndSort(works);
@@ -121,7 +107,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>Acervo em preparação</h3>
           <p style="max-width:56ch;margin:0.65rem auto 0;color:var(--text-secondary);">
-            O catálogo está preparado para receber os documentos e traduções validados pela equipe editorial dos Institutos Philip Schaff.
+            O catálogo está preparado para receber os documentos e traduções validados pela equipe editorial do Instituto Philip Schaff.
           </p>
         </div>
       `;
@@ -144,33 +130,40 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       .map((work) => {
         const segCount = work.segments?.length || 0;
         const noteCount = work.notes?.length || 0;
-        const customBadge = '';
+        const workLink = `${work.pdf ? '#' : '#leitor/'}${encodeURIComponent(work.id)}`;
         return `
           <article class="work-card" aria-labelledby="work-title-${escapeHtml(work.id)}">
             <div class="work-card-meta">
               <span class="badge">${escapeHtml(work.yearDisplay || String(work.year))}</span>
               <span class="badge badge-lang">${escapeHtml(work.languageLabel || work.language)}</span>
               <span class="badge">${escapeHtml(getPeriodLabel(work.period))}</span>
-              ${customBadge}
+              ${work.pdf ? '<span class="badge">PDF em português</span>' : ''}
             </div>
-            <h3 class="work-card-title" id="work-title-${escapeHtml(work.id)}">
-              <a href="#leitor/${escapeHtml(work.id)}" data-open-work="${escapeHtml(work.id)}">${escapeHtml(work.title)}</a>
-            </h3>
+            <h2 class="work-card-title" id="work-title-${escapeHtml(work.id)}">
+              <a href="${escapeHtml(workLink)}" ${work.pdf ? '' : `data-open-work="${escapeHtml(work.id)}"`}>${escapeHtml(work.title)}</a>
+            </h2>
             <p class="work-card-original" lang="${escapeHtml(work.language || 'und')}">${escapeHtml(work.originalTitle || '')}</p>
             <p class="work-card-author">${escapeHtml(work.author)}</p>
             <p class="work-card-summary">${escapeHtml(work.summary)}</p>
             <div class="work-card-stats">
-              <span>${segCount} ${segCount === 1 ? 'seção bilíngue' : 'seções bilíngues'}</span>
-              <span>•</span>
-              <span>${noteCount} ${noteCount === 1 ? 'nota crítica' : 'notas críticas'}</span>
+              ${work.pdf ? `<span>${escapeHtml(work.pdf.pages)} páginas</span>` : `
+                <span>${segCount} ${segCount === 1 ? 'seção bilíngue' : 'seções bilíngues'}</span>
+                <span>•</span>
+                <span>${noteCount} ${noteCount === 1 ? 'nota crítica' : 'notas críticas'}</span>
+              `}
             </div>
             <div class="work-card-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
-                Ler em Texto Paralelo
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" data-cite-work="${escapeHtml(work.id)}" aria-label="Gerar citação ABNT de ${escapeHtml(work.title)}">
-                Citar (ABNT)
-              </button>
+              ${work.pdf ? `
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(workLink)}">Ver edição</a>
+                <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}">Abrir PDF</a>
+              ` : `
+                <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
+                  Ler em Texto Paralelo
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" data-cite-work="${escapeHtml(work.id)}" aria-label="Gerar citação ABNT de ${escapeHtml(work.title)}">
+                  Citar (ABNT)
+                </button>
+              `}
             </div>
           </article>
         `;

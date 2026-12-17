@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Institutos Philip Schaff</title>
+  <title>Instituto Philip Schaff</title>
   <meta name="description" content="Acervo editorial acessível e de acesso aberto dedicado às obras de Philip Schaff e a textos paralelos à sua produção acadêmica, com leitura bilíngue, notas clicáveis e citações ABNT." />
-  <meta property="og:title" content="Institutos Philip Schaff" />
+  <meta property="og:title" content="Instituto Philip Schaff" />
   <meta property="og:description" content="Obras de Philip Schaff e textos paralelos à sua produção acadêmica em edições bilíngues acessíveis, com notas clicáveis e citação ABNT." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://institutophilipschaff.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261217f" />
 
   <!-- Tipografia editorial e de alta acessibilidade -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
 
   <link rel="stylesheet" href="css/tokens.css?v=20261217c" />
   <link rel="stylesheet" href="css/base.css?v=20261217c" />
-  <link rel="stylesheet" href="css/components.css?v=20261217c" />
+  <link rel="stylesheet" href="css/components.css?v=20261217e" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -43,10 +43,10 @@
           </svg>
         </button>
 
-        <a href="#catalogo" class="brand-link" aria-label="Institutos Philip Schaff — Ir para o início e catálogo">
+        <a href="#inicio" class="brand-link" aria-label="Instituto Philip Schaff — Ir para o início">
           <img src="assets/favicon.svg" alt="" class="brand-mark" width="40" height="40" />
           <span class="brand-text">
-            <span class="brand-name">Institutos Philip Schaff</span>
+            <span class="brand-name">Instituto Philip Schaff</span>
           </span>
         </a>
       </div>
@@ -132,9 +132,9 @@
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="side-drawer" id="side-drawer" aria-label="Menu lateral de navegação" aria-hidden="true" hidden>
     <div class="drawer-head">
-      <a href="#catalogo" class="brand-link" tabindex="-1">
+      <a href="#inicio" class="brand-link" tabindex="-1">
         <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32" />
-        <span class="brand-name" style="font-size:1.12rem;">Institutos Philip Schaff</span>
+        <span class="brand-name" style="font-size:1.12rem;">Instituto Philip Schaff</span>
       </a>
       <button
         type="button"
@@ -153,14 +153,21 @@
     <nav class="drawer-nav" aria-label="Navegação principal">
       <span class="drawer-section-label">Navegação</span>
 
-      <a href="#catalogo" class="drawer-link" data-nav-view="catalogo" aria-current="page">
+      <a href="#inicio" class="drawer-link" data-nav-view="inicio" aria-current="page">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9" />
+        </svg>
+        <span>Início</span>
+      </a>
+
+      <a href="#catalogo" class="drawer-link" data-nav-view="catalogo">
         <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1" />
           <rect x="14" y="3" width="7" height="7" rx="1" />
           <rect x="3" y="14" width="7" height="7" rx="1" />
           <rect x="14" y="14" width="7" height="7" rx="1" />
         </svg>
-        <span>Catálogo</span>
+        <span>Acervo de obras</span>
       </a>
 
       <a href="#leitor" class="drawer-link" data-nav-view="leitor">
@@ -188,60 +195,50 @@
   </aside>
 
   <main id="conteudo-principal" tabindex="-1">
-    <!-- ===================================================================
-         VIEW 1: INÍCIO & CATÁLOGO FILTRÁVEL POR PERÍODO E IDIOMA
-         =================================================================== -->
-    <section id="view-catalogo" class="view-section is-active" aria-labelledby="hero-heading">
+    <section id="view-inicio" class="view-section is-active" aria-labelledby="home-heading">
       <div class="container">
-        <div class="hero-editorial">
-          <div class="hero-copy">
-            <span class="kicker">Acervo Editorial &amp; Acesso Aberto</span>
-            <h1 id="hero-heading">Obras de Philip Schaff e Estudos Paralelos à sua Produção Acadêmica</h1>
-            <p class="hero-lead">
-              Acervo editorial dedicado às obras de Philip Schaff (1819–1893) e aos textos paralelos à sua produção acadêmica.
-            </p>
-            <div class="hero-actions">
-              <a href="#leitor/schaff-principio-protestantismo-introducao" class="btn btn-primary">Ler Introdução Bilíngue</a>
-              <a href="#sobre" class="btn btn-secondary">Sobre o Projeto</a>
-            </div>
-            <dl class="hero-metrics" aria-label="Estatísticas do acervo">
-              <div class="metric-item">
-                <dt class="metric-label">Obras Publicadas</dt>
-                <dd class="metric-value" id="metric-works">0</dd>
-              </div>
-              <div class="metric-item">
-                <dt class="metric-label">Philip Schaff</dt>
-                <dd class="metric-value">1819–1893</dd>
-              </div>
-              <div class="metric-item">
-                <dt class="metric-label">Idiomas no Acervo</dt>
-                <dd class="metric-value" id="metric-languages">0</dd>
-              </div>
-              <div class="metric-item">
-                <dt class="metric-label">Notas Críticas</dt>
-                <dd class="metric-value" id="metric-notes">0</dd>
-              </div>
-            </dl>
-          </div>
+        <header class="home-intro">
+          <span class="kicker">Leituras de Philip Schaff</span>
+          <h1 id="home-heading">As origens da Igreja</h1>
+          <p>Três passagens de <cite>O Cristianismo Apostólico</cite>, primeiro volume da <cite>História da Igreja Cristã</cite>.</p>
+        </header>
 
-          <figure class="hero-figure hero-figure-volumes">
-            <img
-              src="assets/images/schaff-history-volumes.jpg"
-              alt="Coleção completa em oito volumes de History of the Christian Church, de Philip Schaff, com encadernação bordô e gravação em dourado"
-              width="1024"
-              height="1017"
-            />
-            <figcaption>
-              <span>Philip Schaff — <em>History of the Christian Church</em> (Vols. I–VIII).</span>
-              <span>WCAG AAA • ABNT</span>
-            </figcaption>
+        <div class="home-excerpts">
+          <figure class="home-excerpt home-excerpt-featured">
+            <h2>Natureza da história da Igreja</h2>
+            <blockquote cite="assets/documents/historia-da-igreja-crista-vol-1.pdf#page=24">
+              <p>“A história tem dois lados, um divino e outro humano.”</p>
+            </blockquote>
+            <figcaption>§ 1 · p. 24</figcaption>
+          </figure>
+          <figure class="home-excerpt">
+            <h2>Dever do historiador</h2>
+            <blockquote cite="assets/documents/historia-da-igreja-crista-vol-1.pdf#page=37">
+              <p>“O primeiro dever do historiador, que abrange todos os outros, é a fidelidade e a justiça.”</p>
+            </blockquote>
+            <figcaption>§ 6 · p. 37</figcaption>
+          </figure>
+          <figure class="home-excerpt">
+            <h2>Pentecostes e o nascimento da Igreja</h2>
+            <blockquote cite="assets/documents/historia-da-igreja-crista-vol-1.pdf#page=186">
+              <p>“O primeiro Pentecostes que os discípulos celebraram após a ascensão de nosso Salvador é, depois da vinda do Filho de Deus à terra, o acontecimento mais significativo.”</p>
+            </blockquote>
+            <figcaption>§ 24 · p. 186</figcaption>
           </figure>
         </div>
 
-        <div class="section-head" id="catalogo-acervo">
+        <div class="home-actions">
+          <a href="#historia-da-igreja-crista-vol-1" class="btn btn-primary">Acesso a obra completa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-catalogo" class="view-section" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-head" id="catalogo-acervo" tabindex="-1">
           <div>
             <span class="kicker">Biblioteca Digital</span>
-            <h2>Catálogo de Traduções</h2>
+            <h1 id="catalog-heading">Acervo de obras</h1>
             <p>Filtre por período histórico, idioma original da obra ou pesquise por autor, tema e título.</p>
           </div>
         </div>
@@ -287,6 +284,21 @@
         </div>
 
         <div class="catalog-grid" id="catalog-grid"></div>
+
+        <section class="volume-feature" id="historia-da-igreja-crista-vol-1" aria-labelledby="volume-feature-title" tabindex="-1" data-catalog-detail hidden>
+          <div class="section-head">
+            <div>
+              <span class="kicker">História da Igreja Cristã · Volume I de VIII</span>
+              <h2 id="volume-feature-title">O Cristianismo Apostólico</h2>
+              <p>Philip Schaff acompanha o primeiro século do cristianismo (1–100 d.C.), da vida de Jesus e do nascimento da Igreja à expansão das primeiras comunidades.</p>
+              <p class="volume-edition">Edição consolidada · Tradução de estudo em português brasileiro · 872 páginas</p>
+            </div>
+            <div class="volume-actions">
+              <a class="btn btn-primary" href="assets/documents/historia-da-igreja-crista-vol-1.pdf">Abrir PDF completo</a>
+              <a class="btn btn-secondary" href="assets/documents/historia-da-igreja-crista-vol-1.pdf" download>Baixar PDF</a>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -341,16 +353,16 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 3: SOBRE OS INSTITUTOS PHILIP SCHAFF
+         VIEW 3: SOBRE O INSTITUTO PHILIP SCHAFF
          =================================================================== -->
     <section id="view-sobre" class="view-section" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-grid">
           <div>
             <span class="kicker">Missão Editorial</span>
-            <h2 id="about-heading" style="margin-top:0.5rem;margin-bottom:1rem;">Sobre os Institutos Philip Schaff</h2>
+            <h2 id="about-heading" style="margin-top:0.5rem;margin-bottom:1rem;">Sobre o Instituto Philip Schaff</h2>
             <p style="font-family:var(--active-reading-font);font-size:1.12rem;color:var(--text-secondary);">
-              Dedicados à obra do historiador suíço-americano <strong>Philip Schaff (1819–1893)</strong> — autor da monumental <em>History of the Christian Church</em> e editor de <em>The Creeds of Christendom</em> e da coleção <em>Nicene and Post-Nicene Fathers</em> —, os Institutos Philip Schaff reúnem e tornam acessíveis em português suas obras e textos paralelos à sua produção acadêmica.
+              Dedicado à obra do historiador suíço-americano <strong>Philip Schaff (1819–1893)</strong> — autor da monumental <em>History of the Christian Church</em> e editor de <em>The Creeds of Christendom</em> e da coleção <em>Nicene and Post-Nicene Fathers</em> —, o Instituto Philip Schaff reúne e torna acessíveis em português suas obras e textos paralelos à sua produção acadêmica.
             </p>
             <p style="color:var(--text-secondary);">
               Nosso compromisso é oferecer edições digitais gratuitas, transparentes quanto às edições originais de referência, concebidas com rigor editorial e acessibilidade universal desde o primeiro rascunho.
@@ -398,6 +410,7 @@
             <h3>Acesso Aberto</h3>
             <p style="color:var(--text-secondary);margin:0;">
               Acervo público, gratuito e mantido em repositório aberto no GitHub para consulta, revisão colaborativa e preservação digital duradoura.
+              Os textos originais históricos estão em domínio público. As traduções e notas do projeto são disponibilizadas sob licença CC BY-SA 4.0.
             </p>
           </article>
         </div>
@@ -407,34 +420,9 @@
 
   <!-- Rodapé Editorial -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <strong style="font-family:var(--font-display);font-size:1.25rem;color:var(--text-primary);">Institutos Philip Schaff</strong>
-          <p style="margin-top:0.5rem;max-width:44ch;font-size:0.9rem;">
-            Projeto editorial de acesso aberto dedicado às obras de Philip Schaff e a textos paralelos à sua produção acadêmica em português.
-          </p>
-        </div>
-        <div>
-          <h4>Navegação</h4>
-          <ul class="footer-links">
-            <li><a href="#catalogo">Catálogo de Traduções</a></li>
-            <li><a href="#leitor">Leitor Imersivo Bilíngue</a></li>
-            <li><a href="#sobre">Sobre</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Padrões &amp; Código Aberto</h4>
-          <ul class="footer-links">
-            <li><a href="#sobre">Política Editorial &amp; Licença</a></li>
-            <li><a href="https://github.com/institutophilipschaff/institutophilipschaff.github.io" target="_blank" rel="noopener noreferrer">GitHub do Projeto</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>Textos originais históricos em Domínio Público. Traduções e notas sob licença CC BY-SA 4.0.</span>
-        <span>Publicado via GitHub Pages • Acessibilidade WCAG AA/AAA</span>
-      </div>
+    <div class="container footer-inner">
+      <span>Instituto Philip Schaff</span>
+      <a href="#sobre">Política editorial e licença</a>
     </div>
   </footer>
 
@@ -482,6 +470,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=20261217c"></script>
+  <script type="module" src="js/app.js?v=20261217f"></script>
 </body>
 </html>

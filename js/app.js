@@ -1,16 +1,17 @@
 /**
- * Aplicação Principal — Institutos Philip Schaff
+ * Aplicação Principal — Instituto Philip Schaff
  * Roteamento por hash, coordenação de catálogo/leitor/sobre,
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js?v=20261217c';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261217f';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
-import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217c';
-import { createCatalogView } from './views/catalog.js?v=20261217c';
-import { createReaderView } from './views/reader.js?v=20261217c';
+import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217f';
+import { createCatalogView } from './views/catalog.js?v=20261217f';
+import { createReaderView } from './views/reader.js?v=20261217f';
 
-const VIEWS = ['catalogo', 'leitor', 'sobre'];
+const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
+const readerWorks = CORPUS_WORKS.filter((work) => !work.pdf);
 
 document.addEventListener('DOMContentLoaded', () => {
   let lastFocusedBeforeModal = null;
@@ -151,8 +152,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const readerView = createReaderView({
-    getAllWorks,
-    getWorkById,
+    getAllWorks: () => readerWorks,
+    getWorkById: (id) => readerWorks.find((work) => work.id === id),
     onOpenCitation: openCitationModal,
     onNotify: showToast
   });
@@ -162,6 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerCloseBtn = document.getElementById('btn-drawer-close');
   const sideDrawer = document.getElementById('side-drawer');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const mainContent = document.getElementById('conteudo-principal');
+  const catalogSection = document.getElementById('view-catalogo');
+  const catalogDetails = catalogSection?.querySelectorAll('[data-catalog-detail]');
 
   function setDrawerOpen(isOpen, { restoreFocus = false } = {}) {
     if (!sideDrawer || !drawerBackdrop) return;
@@ -212,6 +216,16 @@ document.addEventListener('DOMContentLoaded', () => {
     setDrawerOpen(false, { restoreFocus: true });
   });
 
+  sideDrawer?.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link?.hash === window.location.hash) setDrawerOpen(false, { restoreFocus: true });
+  });
+
+  document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    mainContent?.focus();
+  });
+
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && sideDrawer?.classList.contains('is-open')) {
       setDrawerOpen(false, { restoreFocus: true });
@@ -219,15 +233,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Roteador por hash
-  function applyRoute() {
-    const rawHash = (window.location.hash || '#catalogo').replace(/^#/, '');
+  function applyRoute({ focusContent = false } = {}) {
+    const rawHash = window.location.hash.slice(1);
     const [routeRaw, paramRaw] = rawHash.split('/');
-    const viewName = VIEWS.includes(routeRaw) ? routeRaw : 'catalogo';
+    const anchor = document.getElementById(rawHash);
+    const catalogTarget = catalogSection?.contains(anchor) ? anchor : null;
+    const viewName = VIEWS.includes(routeRaw) ? routeRaw : (catalogTarget ? 'catalogo' : 'inicio');
     const param = paramRaw ? decodeURIComponent(paramRaw) : null;
 
     if (viewName !== 'leitor') {
       readerView.exitFocusMode();
     }
+
+    catalogDetails?.forEach((detail) => {
+      detail.hidden = !detail.contains(catalogTarget);
+    });
 
     VIEWS.forEach((v) => {
       const sec = document.getElementById(`view-${v}`);
@@ -244,14 +264,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (viewName === 'leitor') {
-      const targetId = param || readerView.getCurrentWorkId() || getAllWorks()[0]?.id;
+      const targetId = param || readerView.getCurrentWorkId() || readerWorks[0]?.id;
       readerView.openWork(targetId);
     }
 
     setDrawerOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (catalogTarget) {
+      catalogTarget.focus({ preventScroll: true });
+      catalogTarget.scrollIntoView({ block: 'start' });
+    } else {
+      if (focusContent) mainContent?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }
 
-  window.addEventListener('hashchange', applyRoute);
+  window.addEventListener('hashchange', () => applyRoute({ focusContent: true }));
   applyRoute();
 });

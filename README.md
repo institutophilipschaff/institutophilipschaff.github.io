@@ -1,4 +1,4 @@
-# Institutos Philip Schaff
+# Instituto Philip Schaff
 
 Site editorial, bilíngue e acessível de acesso aberto dedicado às obras de Philip Schaff (1819–1893) e a textos paralelos à sua produção acadêmica em língua portuguesa.
 

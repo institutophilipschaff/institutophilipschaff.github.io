@@ -1,5 +1,5 @@
 /**
- * Corpus editorial dos Institutos Philip Schaff
+ * Corpus editorial do Instituto Philip Schaff
  *
  * Acervo dedicado às obras de Philip Schaff (1819–1893) e a textos paralelos
  * à sua produção acadêmica.
@@ -22,6 +22,23 @@ export const LANGUAGES = [
 
 export const CORPUS_WORKS = [
   {
+    id: 'historia-da-igreja-crista-vol-1',
+    title: 'História da Igreja Cristã, Volume I: O Cristianismo Apostólico',
+    originalTitle: 'History of the Christian Church, Volume I: Apostolic Christianity',
+    author: 'Philip Schaff',
+    year: 1882,
+    yearDisplay: 'Século XIX',
+    period: 'igreja-primitiva',
+    language: 'en',
+    languageLabel: 'Inglês',
+    summary: 'Primeiro volume da coleção de oito volumes, sobre as origens do cristianismo e a era apostólica (1–100 d.C.). Edição consolidada em português brasileiro.',
+    tags: ['Cristianismo primitivo', 'Pentecostes', 'Igreja apostólica', 'Português', 'PDF'],
+    pdf: {
+      path: 'assets/documents/historia-da-igreja-crista-vol-1.pdf',
+      pages: 872
+    }
+  },
+  {
     id: 'schaff-principio-protestantismo-introducao',
     title: 'O Princípio do Protestantismo: Introdução (Trechos Selecionados)',
     originalTitle: 'The Principle of Protestantism as Related to the Present State of the Church — Introduction (John W. Nevin)',
@@ -34,7 +51,7 @@ export const CORPUS_WORKS = [
     period: 'era-moderna',
     language: 'en',
     languageLabel: 'Inglês',
-    translator: 'Tradução da equipe dos Institutos Philip Schaff (seleção introdutória refinada)',
+    translator: 'Tradução da equipe do Instituto Philip Schaff (seleção introdutória refinada)',
     sourceEdition: 'Philip Schaff, The Principle of Protestantism as Related to the Present State of the Church, trad. e introd. de John W. Nevin (Chambersburg, PA, 1845; Lancaster Series on the Mercersburg Theology, ed. Bard Thompson & George H. Bricker).',
     summary: 'Trechos selecionados e refinados da célebre Introdução de John W. Nevin (Mercersburg, 1845) à obra inaugural de Philip Schaff — abordando a origem do Discurso de Posse em Reading, o diálogo entre a teologia alemã e a vida prática americana, e a superação das falsas oposições entre espírito e forma, indivíduo e Igreja, Bíblia e tradição viva.',
     tags: ['Philip Schaff', 'John W. Nevin', 'Teologia de Mercersburg', 'Eclesiologia', 'Introdução'],
