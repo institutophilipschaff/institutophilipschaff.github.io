@@ -1,39 +1,18 @@
 /**
  * Aplicação Principal — Institutos Philip Schaff
- * Roteamento por hash, coordenação de catálogo/leitor/estúdio,
+ * Roteamento por hash, coordenação de catálogo/leitor/sobre,
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js?v=20261217b';
-import { createA11yManager } from './utils/a11y.js?v=20261217b';
-import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217b';
-import { createCatalogView } from './views/catalog.js?v=20261217b';
-import { createReaderView } from './views/reader.js?v=20261217b';
-import { createStudioView } from './views/studio.js?v=20261217b';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261217c';
+import { createA11yManager } from './utils/a11y.js?v=20261217c';
+import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217c';
+import { createCatalogView } from './views/catalog.js?v=20261217c';
+import { createReaderView } from './views/reader.js?v=20261217c';
 
-const CUSTOM_WORKS_KEY = 'ips_custom_works_v1';
-
-const VIEWS = ['catalogo', 'leitor', 'estudio', 'sobre'];
-
-function loadCustomWorks() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(CUSTOM_WORKS_KEY) || '[]');
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveCustomWorks(list) {
-  try {
-    localStorage.setItem(CUSTOM_WORKS_KEY, JSON.stringify(list));
-  } catch {
-    // Ignore storage errors
-  }
-}
+const VIEWS = ['catalogo', 'leitor', 'sobre'];
 
 document.addEventListener('DOMContentLoaded', () => {
-  let customWorks = loadCustomWorks();
   let lastFocusedBeforeModal = null;
   let activeCitation = null;
 
@@ -61,12 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getAllWorks() {
-    const customIds = new Set(customWorks.map((w) => w.id));
-    return [...customWorks, ...CORPUS_WORKS.filter((w) => !customIds.has(w.id))];
+    return CORPUS_WORKS;
   }
 
   function getWorkById(id) {
-    return getAllWorks().find((w) => w.id === id) || null;
+    return CORPUS_WORKS.find((w) => w.id === id) || null;
   }
 
   // Inicializa gerenciador de acessibilidade (4 temas + tipografia + escala + espaçamento)
@@ -166,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.hash = `#leitor/${encodeURIComponent(workId)}`;
   }
 
-  const catalogView = createCatalogView({
+  createCatalogView({
     getAllWorks,
     onOpenReader: navigateToReader,
     onOpenCitation: openCitationModal
@@ -176,18 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
     getAllWorks,
     getWorkById,
     onOpenCitation: openCitationModal,
-    onNotify: showToast
-  });
-
-  createStudioView({
-    onPublishCustomWork: (work) => {
-      customWorks = [work, ...customWorks.filter((w) => w.id !== work.id)];
-      saveCustomWorks(customWorks);
-      catalogView.render();
-      readerView.refreshList();
-      showToast(`Edição "${work.title}" publicada localmente no Catálogo e aberta no Leitor.`);
-      navigateToReader(work.id);
-    },
     onNotify: showToast
   });
 

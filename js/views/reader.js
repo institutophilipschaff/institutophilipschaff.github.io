@@ -131,9 +131,9 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             <span class="kicker">Leitor Bilíngue</span>
             <h2 style="margin-top:0.5rem;">Nenhuma obra carregada no momento</h2>
             <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
-              O catálogo oficial está vazio aguardando a publicação das primeiras traduções validadas. Você já pode redigir e testar edições bilíngues com notas clicáveis e citação ABNT diretamente no Estúdio do Tradutor.
+              Selecione uma obra disponível no catálogo dos Institutos Philip Schaff para iniciar a leitura em texto paralelo bilíngue.
             </p>
-            <a href="#estudio" class="btn btn-primary">Abrir Estúdio do Tradutor</a>
+            <a href="#catalogo" class="btn btn-primary">Voltar ao Catálogo</a>
           </div>
         `;
       }

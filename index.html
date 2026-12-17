@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Institutos Philip Schaff</title>
-  <meta name="description" content="Acervo editorial acessível e de acesso aberto dedicado às obras de Philip Schaff e a textos paralelos à sua produção acadêmica, com leitura bilíngue, notas clicáveis, citações ABNT e Estúdio do Tradutor." />
+  <meta name="description" content="Acervo editorial acessível e de acesso aberto dedicado às obras de Philip Schaff e a textos paralelos à sua produção acadêmica, com leitura bilíngue, notas clicáveis e citações ABNT." />
   <meta property="og:title" content="Institutos Philip Schaff" />
-  <meta property="og:description" content="Obras de Philip Schaff e textos paralelos à sua produção acadêmica em edições bilíngues acessíveis, com notas clicáveis, citação ABNT e Estúdio do Tradutor." />
+  <meta property="og:description" content="Obras de Philip Schaff e textos paralelos à sua produção acadêmica em edições bilíngues acessíveis, com notas clicáveis e citação ABNT." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://institutophilipschaff.github.io/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261217b" />
-  <link rel="stylesheet" href="css/base.css?v=20261217b" />
-  <link rel="stylesheet" href="css/components.css?v=20261217b" />
+  <link rel="stylesheet" href="css/tokens.css?v=20261217c" />
+  <link rel="stylesheet" href="css/base.css?v=20261217c" />
+  <link rel="stylesheet" href="css/components.css?v=20261217c" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -171,14 +171,6 @@
         <span>Leitor Imersivo</span>
       </a>
 
-      <a href="#estudio" class="drawer-link" data-nav-view="estudio">
-        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20h9" />
-          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
-        </svg>
-        <span>Estúdio do Tradutor</span>
-      </a>
-
       <a href="#sobre" class="drawer-link" data-nav-view="sobre">
         <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -210,7 +202,7 @@
             </p>
             <div class="hero-actions">
               <a href="#leitor/schaff-principio-protestantismo-introducao" class="btn btn-primary">Ler Introdução Bilíngue</a>
-              <a href="#estudio" class="btn btn-secondary">Estúdio do Tradutor</a>
+              <a href="#sobre" class="btn btn-secondary">Sobre o Projeto</a>
             </div>
             <dl class="hero-metrics" aria-label="Estatísticas do acervo">
               <div class="metric-item">
@@ -349,127 +341,7 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 4: ESTÚDIO DO TRADUTOR
-         =================================================================== -->
-    <section id="view-estudio" class="view-section" aria-labelledby="studio-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Oficina Editorial</span>
-            <h2 id="studio-heading">Estúdio do Tradutor</h2>
-            <p>Prepare novas edições bilíngues das obras de Philip Schaff e textos correlatos com alinhamento de seções, notas críticas clicáveis, geração automática de referência ABNT e exportação pronta para submissão ao acervo.</p>
-          </div>
-        </div>
-
-        <div class="studio-actions-bar">
-          <button type="button" class="btn btn-primary btn-sm" id="studio-publish-reader">Abrir e Testar no Leitor Imersivo</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="studio-new-blank">Limpar Rascunho</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="studio-export-json">Exportar JSON</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="studio-export-md">Exportar Markdown</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="studio-import-trigger">Importar JSON</button>
-          <input type="file" id="studio-import-file" accept=".json,application/json" class="sr-only" />
-        </div>
-
-        <div class="studio-grid">
-          <!-- Coluna de Edição -->
-          <div style="display:flex;flex-direction:column;gap:1.35rem;">
-            <div class="studio-panel">
-              <h3 style="margin-bottom:1rem;">1. Metadados Bibliográficos</h3>
-              <form id="studio-meta-form" class="studio-meta-grid" onsubmit="return false;">
-                <div class="studio-field-full">
-                  <label for="studio-title" class="field-label">Título da Edição em Português</label>
-                  <input type="text" id="studio-title" class="input" placeholder="Ex.: História da Igreja Cristã (Vol. I, § 1)" />
-                </div>
-                <div class="studio-field-full">
-                  <label for="studio-originalTitle" class="field-label">Título no Idioma Original</label>
-                  <input type="text" id="studio-originalTitle" class="input" placeholder="Ex.: History of the Christian Church (Vol. I, § 1)" />
-                </div>
-                <div>
-                  <label for="studio-author" class="field-label">Autor</label>
-                  <input type="text" id="studio-author" class="input" placeholder="Ex.: Philip Schaff" />
-                </div>
-                <div>
-                  <label for="studio-authorAbnt" class="field-label">Entrada de Autor ABNT (opcional)</label>
-                  <input type="text" id="studio-authorAbnt" class="input" placeholder="Ex.: SCHAFF, Philip" />
-                </div>
-                <div>
-                  <label for="studio-year" class="field-label">Ano aproximado (ordenação)</label>
-                  <input type="number" id="studio-year" class="input" placeholder="1858" />
-                </div>
-                <div>
-                  <label for="studio-yearDisplay" class="field-label">Data exibida</label>
-                  <input type="text" id="studio-yearDisplay" class="input" placeholder="Ex.: 1858 / 1882" />
-                </div>
-                <div>
-                  <label for="studio-period" class="field-label">Período Histórico</label>
-                  <select id="studio-period" class="select"></select>
-                </div>
-                <div>
-                  <label for="studio-language" class="field-label">Idioma Original</label>
-                  <select id="studio-language" class="select"></select>
-                </div>
-                <div>
-                  <label for="studio-translator" class="field-label">Tradutor(a)</label>
-                  <input type="text" id="studio-translator" class="input" placeholder="Seu nome ou equipe editorial" />
-                </div>
-                <div>
-                  <label for="studio-sourceEdition" class="field-label">Edição Original de Referência</label>
-                  <input type="text" id="studio-sourceEdition" class="input" placeholder="Ex.: Charles Scribner's Sons, New York, 1882" />
-                </div>
-                <div class="studio-field-full">
-                  <label for="studio-summary" class="field-label">Sinopse Editorial</label>
-                  <textarea id="studio-summary" class="textarea" style="min-height:76px;" placeholder="Breve contextualização histórica e acadêmica da obra..."></textarea>
-                </div>
-              </form>
-            </div>
-
-            <div class="studio-panel">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
-                <h3>2. Texto Paralelo Bilíngue</h3>
-                <button type="button" class="btn btn-secondary btn-sm" id="studio-add-segment">+ Adicionar Seção §</button>
-              </div>
-              <div class="char-helper-bar" id="studio-char-bar" role="toolbar" aria-label="Inserção rápida de caracteres editoriais e diacríticos"></div>
-              <div id="studio-segments-list"></div>
-            </div>
-
-            <div class="studio-panel">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
-                <h3>3. Aparato de Notas Críticas</h3>
-                <button type="button" class="btn btn-secondary btn-sm" id="studio-add-note">+ Adicionar Nota</button>
-              </div>
-              <div id="studio-notes-list"></div>
-            </div>
-          </div>
-
-          <!-- Coluna de Prévia em Tempo Real -->
-          <div class="studio-preview-sticky">
-            <div class="studio-panel">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
-                <span class="kicker">Prévia ao Vivo</span>
-                <span class="badge">Salvo automaticamente</span>
-              </div>
-              <p id="studio-word-stats" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;"></p>
-
-              <div id="studio-preview-content"></div>
-              <div id="studio-preview-note-box" hidden aria-live="polite"></div>
-
-              <div class="editorial-rule" aria-hidden="true"><span>§</span></div>
-
-              <div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
-                  <h4>Prévia da Citação ABNT (NBR 6023)</h4>
-                  <button type="button" class="btn btn-secondary btn-sm" id="studio-copy-abnt">Copiar</button>
-                </div>
-                <div class="abnt-output-card" id="studio-preview-abnt" style="font-size:0.88rem;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 5: SOBRE OS INSTITUTOS PHILIP SCHAFF
+         VIEW 3: SOBRE OS INSTITUTOS PHILIP SCHAFF
          =================================================================== -->
     <section id="view-sobre" class="view-section" aria-labelledby="about-heading">
       <div class="container">
@@ -523,9 +395,9 @@
             </p>
           </article>
           <article class="principle-card">
-            <h3>Colaboração Aberta</h3>
+            <h3>Acesso Aberto</h3>
             <p style="color:var(--text-secondary);margin:0;">
-              Pesquisadores podem redigir e validar novas edições bilíngues diretamente no Estúdio do Tradutor, exportando arquivos JSON/Markdown prontos para contribuição.
+              Acervo público, gratuito e mantido em repositório aberto no GitHub para consulta, revisão colaborativa e preservação digital duradoura.
             </p>
           </article>
         </div>
@@ -548,7 +420,7 @@
           <ul class="footer-links">
             <li><a href="#catalogo">Catálogo de Traduções</a></li>
             <li><a href="#leitor">Leitor Imersivo Bilíngue</a></li>
-            <li><a href="#estudio">Estúdio do Tradutor</a></li>
+            <li><a href="#sobre">Sobre</a></li>
           </ul>
         </div>
         <div>
@@ -610,6 +482,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=20261217b"></script>
+  <script type="module" src="js/app.js?v=20261217c"></script>
 </body>
 </html>

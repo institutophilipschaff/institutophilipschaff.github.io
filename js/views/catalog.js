@@ -120,10 +120,9 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       els.grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>Acervo em preparação</h3>
-          <p style="max-width:56ch;margin:0.65rem auto 1.25rem;color:var(--text-secondary);">
-            O catálogo está limpo e pronto para receber exclusivamente documentos e traduções validados pela curadoria editorial dos Institutos Philip Schaff.
+          <p style="max-width:56ch;margin:0.65rem auto 0;color:var(--text-secondary);">
+            O catálogo está preparado para receber os documentos e traduções validados pela equipe editorial dos Institutos Philip Schaff.
           </p>
-          <a href="#estudio" class="btn btn-primary">Preparar tradução no Estúdio do Tradutor</a>
         </div>
       `;
       return;
@@ -145,9 +144,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       .map((work) => {
         const segCount = work.segments?.length || 0;
         const noteCount = work.notes?.length || 0;
-        const customBadge = work.isCustom
-          ? `<span class="badge badge-accent">Rascunho do Estúdio</span>`
-          : '';
+        const customBadge = '';
         return `
           <article class="work-card" aria-labelledby="work-title-${escapeHtml(work.id)}">
             <div class="work-card-meta">
