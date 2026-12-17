@@ -149,11 +149,18 @@ export function createA11yManager({ onAnnounce }) {
       menuPanel.hidden = !isOpen;
       menuBtn.setAttribute('aria-expanded', String(isOpen));
       if (isOpen) {
-        // Fecha menu mobile se estiver aberto para evitar sobreposição
-        const primaryNav = document.getElementById('primary-nav');
-        const mobileBtn = document.getElementById('btn-mobile-nav');
-        primaryNav?.classList.remove('is-open');
-        mobileBtn?.setAttribute('aria-expanded', 'false');
+        // Fecha menu lateral se estiver aberto para evitar sobreposição
+        const sideDrawer = document.getElementById('side-drawer');
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawerBtn = document.getElementById('btn-drawer-toggle');
+        if (sideDrawer?.classList.contains('is-open')) {
+          sideDrawer.classList.remove('is-open');
+          sideDrawer.setAttribute('aria-hidden', 'true');
+          backdrop?.classList.remove('is-open');
+          if (backdrop) backdrop.hidden = true;
+          drawerBtn?.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('drawer-open');
+        }
       } else if (restoreFocus) {
         menuBtn.focus();
       }

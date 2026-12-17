@@ -191,19 +191,63 @@ document.addEventListener('DOMContentLoaded', () => {
     onNotify: showToast
   });
 
-  // Menu mobile
-  const mobileNavBtn = document.getElementById('btn-mobile-nav');
-  const primaryNav = document.getElementById('primary-nav');
+  // Menu lateral retrátil (Drawer estilo YouTube)
+  const drawerToggleBtn = document.getElementById('btn-drawer-toggle');
+  const drawerCloseBtn = document.getElementById('btn-drawer-close');
+  const sideDrawer = document.getElementById('side-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
 
-  function closeMobileNav() {
-    primaryNav?.classList.remove('is-open');
-    mobileNavBtn?.setAttribute('aria-expanded', 'false');
+  function setDrawerOpen(isOpen, { restoreFocus = false } = {}) {
+    if (!sideDrawer || !drawerBackdrop) return;
+    if (isOpen) {
+      // Fecha o painel de acessibilidade se estiver aberto
+      const a11yPanel = document.getElementById('a11y-menu-panel');
+      const a11yBtn = document.getElementById('btn-a11y-menu');
+      if (a11yPanel && !a11yPanel.hidden) {
+        a11yPanel.hidden = true;
+        a11yBtn?.setAttribute('aria-expanded', 'false');
+      }
+      drawerBackdrop.hidden = false;
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.add('is-open');
+        sideDrawer.classList.add('is-open');
+      });
+      sideDrawer.setAttribute('aria-hidden', 'false');
+      drawerToggleBtn?.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('drawer-open');
+      drawerCloseBtn?.focus();
+    } else {
+      sideDrawer.classList.remove('is-open');
+      drawerBackdrop.classList.remove('is-open');
+      sideDrawer.setAttribute('aria-hidden', 'true');
+      drawerToggleBtn?.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('drawer-open');
+      setTimeout(() => {
+        if (!sideDrawer.classList.contains('is-open')) {
+          drawerBackdrop.hidden = true;
+        }
+      }, 240);
+      if (restoreFocus) drawerToggleBtn?.focus();
+    }
   }
 
-  mobileNavBtn?.addEventListener('click', () => {
-    const next = !primaryNav?.classList.contains('is-open');
-    primaryNav?.classList.toggle('is-open', next);
-    mobileNavBtn.setAttribute('aria-expanded', String(next));
+  drawerToggleBtn?.addEventListener('click', () => {
+    const willOpen = !sideDrawer?.classList.contains('is-open');
+    setDrawerOpen(willOpen);
+  });
+
+  drawerCloseBtn?.addEventListener('click', () => {
+    setDrawerOpen(false, { restoreFocus: true });
+  });
+
+  drawerBackdrop?.addEventListener('click', () => {
+    setDrawerOpen(false, { restoreFocus: true });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sideDrawer?.classList.contains('is-open')) {
+      setDrawerOpen(false, { restoreFocus: true });
+    }
   });
 
   // Roteador por hash
@@ -236,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
       readerView.openWork(targetId);
     }
 
-    closeMobileNav();
+    setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 

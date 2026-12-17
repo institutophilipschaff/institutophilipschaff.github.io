@@ -26,19 +26,30 @@
   <!-- Cabeçalho Editorial (Masthead) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#catalogo" class="brand-link" aria-label="Institutos Philip Schaff — Ir para o início e catálogo">
-        <img src="assets/favicon.svg" alt="" class="brand-mark" width="40" height="40" />
-        <span class="brand-text">
-          <span class="brand-name">Institutos Philip Schaff</span>
-        </span>
-      </a>
+      <div class="header-start">
+        <button
+          type="button"
+          class="drawer-toggle-btn"
+          id="btn-drawer-toggle"
+          aria-expanded="false"
+          aria-controls="side-drawer"
+          aria-label="Abrir menu lateral de navegação"
+          title="Menu de navegação"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
-        <a href="#catalogo" class="nav-link" data-nav-view="catalogo" aria-current="page">Catálogo</a>
-        <a href="#leitor" class="nav-link" data-nav-view="leitor">Leitor Imersivo</a>
-        <a href="#estudio" class="nav-link" data-nav-view="estudio">Estúdio do Tradutor</a>
-        <a href="#sobre" class="nav-link" data-nav-view="sobre">Sobre</a>
-      </nav>
+        <a href="#catalogo" class="brand-link" aria-label="Institutos Philip Schaff — Ir para o início e catálogo">
+          <img src="assets/favicon.svg" alt="" class="brand-mark" width="40" height="40" />
+          <span class="brand-text">
+            <span class="brand-name">Institutos Philip Schaff</span>
+          </span>
+        </a>
+      </div>
 
       <div class="header-actions">
         <div class="a11y-menu-wrap">
@@ -113,13 +124,77 @@
             </div>
           </div>
         </div>
-
-        <button type="button" class="btn btn-secondary btn-sm mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="primary-nav">
-          Menu
-        </button>
       </div>
     </div>
   </header>
+
+  <!-- Menu Lateral Retrátil (estilo YouTube) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Menu lateral de navegação" aria-hidden="true">
+    <div class="drawer-head">
+      <button
+        type="button"
+        class="drawer-toggle-btn"
+        id="btn-drawer-close"
+        aria-label="Fechar menu lateral"
+        title="Fechar menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="#catalogo" class="brand-link" tabindex="-1">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32" />
+        <span class="brand-name" style="font-size:1.12rem;">Institutos Philip Schaff</span>
+      </a>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegação principal">
+      <span class="drawer-section-label">Navegação</span>
+
+      <a href="#catalogo" class="drawer-link" data-nav-view="catalogo" aria-current="page">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Catálogo</span>
+      </a>
+
+      <a href="#leitor" class="drawer-link" data-nav-view="leitor">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
+        </svg>
+        <span>Leitor Imersivo</span>
+      </a>
+
+      <a href="#estudio" class="drawer-link" data-nav-view="estudio">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span>Estúdio do Tradutor</span>
+      </a>
+
+      <a href="#sobre" class="drawer-link" data-nav-view="sobre">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span>Sobre</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p>Acervo editorial de acesso aberto dedicado às obras de Philip Schaff.</p>
+      <a href="https://github.com/institutophilipschaff/institutophilipschaff.github.io" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a>
+    </div>
+  </aside>
 
   <main id="conteudo-principal" tabindex="-1">
     <!-- ===================================================================
