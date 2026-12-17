@@ -127,14 +127,25 @@ export const TIMELINE_EVENTS = [
     workId: 'catecismo-heidelberg'
   },
   {
+    id: 'tl-principio-protestantismo',
+    year: 1845,
+    yearLabel: '1844–1845',
+    period: 'era-moderna',
+    periodLabel: 'Era Moderna & Schaff',
+    title: 'Discurso de Posse em Reading e publicação de O Princípio do Protestantismo',
+    location: 'Reading / Mercersburg (Pensilvânia)',
+    description: 'Originado da aula inaugural de Philip Schaff em 25 de outubro de 1844 e publicado em 1845 com tradução e introdução de John W. Nevin, o tratado inaugura a Teologia de Mercersburg e o debate sobre desenvolvimento histórico e unidade cristã.',
+    workId: 'schaff-principio-protestantismo-introducao'
+  },
+  {
     id: 'tl-schaff',
     year: 1858,
     yearLabel: '1858–1893',
     period: 'era-moderna',
-    periodLabel: 'Era Moderna',
+    periodLabel: 'Era Moderna & Schaff',
     title: 'Philip Schaff publica History of the Christian Church',
     location: 'Mercersburg / Nova York',
     description: 'Marco da historiografia eclesiástica moderna. Ao lado de The Creeds of Christendom e da série Nicene and Post-Nicene Fathers, inspira o compromisso editorial dos Institutos Philip Schaff.',
-    workId: 'schaff-historia-igreja-prefacio'
+    workId: null
   }
 ];
