@@ -8,7 +8,6 @@ Site editorial, bilíngue e acessível de acesso aberto dedicado às obras de Ph
 
 - **4 Temas de Acessibilidade (WCAG AA/AAA):** Papel Editorial, Sépia de Arquivo, Noturno Scriptorium e Alto Contraste AAA, além de ajuste de tamanho de fonte, alternância para **Atkinson Hyperlegible** e modos de espaçamento confortável/dislexia.
 - **Catálogo Filtravel:** Busca textual, ordenação cronológica/alfabética e filtros combináveis por período histórico e idioma original (Inglês, Alemão, Francês e Português).
-- **Linha do Tempo Interativa:** Marcos históricos integrados diretamente ao leitor.
 - **Leitor Imersivo Bilíngue:** Texto paralelo sincronizado (`Original | Português`), modos de coluna única, **Modo Foco**, barra de progresso e folha de estilos de impressão.
 - **Notas Críticas Clicáveis:** Marcadores numéricos interativos no texto conectados ao painel lateral de notas com retorno de foco ao trecho.
 - **Gerador de Citação ABNT:** Referências prontas segundo a **ABNT NBR 6023:2018**, citações no texto (**NBR 10520**) e exportação **BibTeX** (com cópia formatada para Word/Google Docs).
@@ -29,14 +28,12 @@ Site editorial, bilíngue e acessível de acesso aberto dedicado às obras de Ph
 └── js/
     ├── app.js
     ├── data/
-    │   ├── corpus.js
-    │   └── timeline.js
+    │   └── corpus.js
     ├── utils/
     │   ├── a11y.js
     │   └── abnt.js
     └── views/
         ├── catalog.js
-        ├── timeline.js
         ├── reader.js
         └── studio.js
 ```

@@ -1,6 +1,6 @@
 /**
- * Aplicação Principal — Instituto Philip Schaff (Traduções de História da Igreja)
- * Roteamento por hash, coordenação de catálogo/leitor/linha do tempo/estúdio,
+ * Aplicação Principal — Institutos Philip Schaff
+ * Roteamento por hash, coordenação de catálogo/leitor/estúdio,
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
@@ -8,13 +8,12 @@ import { CORPUS_WORKS } from './data/corpus.js';
 import { createA11yManager } from './utils/a11y.js';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js';
 import { createCatalogView } from './views/catalog.js';
-import { createTimelineView } from './views/timeline.js';
 import { createReaderView } from './views/reader.js';
 import { createStudioView } from './views/studio.js';
 
 const CUSTOM_WORKS_KEY = 'ips_custom_works_v1';
 
-const VIEWS = ['catalogo', 'linha-do-tempo', 'leitor', 'estudio', 'sobre'];
+const VIEWS = ['catalogo', 'leitor', 'estudio', 'sobre'];
 
 function loadCustomWorks() {
   try {
@@ -173,11 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
     onOpenCitation: openCitationModal
   });
 
-  const timelineView = createTimelineView({
-    getWorkById,
-    onOpenReader: navigateToReader
-  });
-
   const readerView = createReaderView({
     getAllWorks,
     getWorkById,
@@ -240,8 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (viewName === 'leitor') {
       const targetId = param || readerView.getCurrentWorkId() || getAllWorks()[0]?.id;
       readerView.openWork(targetId);
-    } else if (viewName === 'linha-do-tempo') {
-      timelineView.render();
     }
 
     closeMobileNav();
