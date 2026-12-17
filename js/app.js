@@ -298,6 +298,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function goTo(index) {
       current = ((index % total) + total) % total;
       track.style.transform = `translateX(-${current * 100}%)`;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
     }
 
     function stopAuto() {
