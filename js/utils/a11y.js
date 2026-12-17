@@ -156,6 +156,7 @@ export function createA11yManager({ onAnnounce }) {
         if (sideDrawer?.classList.contains('is-open')) {
           sideDrawer.classList.remove('is-open');
           sideDrawer.setAttribute('aria-hidden', 'true');
+          sideDrawer.hidden = true;
           backdrop?.classList.remove('is-open');
           if (backdrop) backdrop.hidden = true;
           drawerBtn?.setAttribute('aria-expanded', 'false');

@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/tokens.css?v=20261217b" />
+  <link rel="stylesheet" href="css/base.css?v=20261217b" />
+  <link rel="stylesheet" href="css/components.css?v=20261217b" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -130,8 +130,12 @@
 
   <!-- Menu Lateral Retrátil (estilo YouTube) -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="side-drawer" id="side-drawer" aria-label="Menu lateral de navegação" aria-hidden="true">
+  <aside class="side-drawer" id="side-drawer" aria-label="Menu lateral de navegação" aria-hidden="true" hidden>
     <div class="drawer-head">
+      <a href="#catalogo" class="brand-link" tabindex="-1">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32" />
+        <span class="brand-name" style="font-size:1.12rem;">Institutos Philip Schaff</span>
+      </a>
       <button
         type="button"
         class="drawer-toggle-btn"
@@ -139,16 +143,11 @@
         aria-label="Fechar menu lateral"
         title="Fechar menu"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
         </svg>
       </button>
-      <a href="#catalogo" class="brand-link" tabindex="-1">
-        <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32" />
-        <span class="brand-name" style="font-size:1.12rem;">Institutos Philip Schaff</span>
-      </a>
     </div>
 
     <nav class="drawer-nav" aria-label="Navegação principal">
@@ -611,6 +610,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=20261217b"></script>
 </body>
 </html>

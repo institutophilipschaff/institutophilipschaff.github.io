@@ -4,12 +4,12 @@
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js';
-import { createA11yManager } from './utils/a11y.js';
-import { generateAbntCitations, copyToClipboard } from './utils/abnt.js';
-import { createCatalogView } from './views/catalog.js';
-import { createReaderView } from './views/reader.js';
-import { createStudioView } from './views/studio.js';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261217b';
+import { createA11yManager } from './utils/a11y.js?v=20261217b';
+import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217b';
+import { createCatalogView } from './views/catalog.js?v=20261217b';
+import { createReaderView } from './views/reader.js?v=20261217b';
+import { createStudioView } from './views/studio.js?v=20261217b';
 
 const CUSTOM_WORKS_KEY = 'ips_custom_works_v1';
 
@@ -208,10 +208,11 @@ document.addEventListener('DOMContentLoaded', () => {
         a11yBtn?.setAttribute('aria-expanded', 'false');
       }
       drawerBackdrop.hidden = false;
-      requestAnimationFrame(() => {
-        drawerBackdrop.classList.add('is-open');
-        sideDrawer.classList.add('is-open');
-      });
+      sideDrawer.hidden = false;
+      // Força reflow para a transição deslizar suavemente a partir de translateX(-100%)
+      void sideDrawer.offsetWidth;
+      drawerBackdrop.classList.add('is-open');
+      sideDrawer.classList.add('is-open');
       sideDrawer.setAttribute('aria-hidden', 'false');
       drawerToggleBtn?.setAttribute('aria-expanded', 'true');
       document.body.classList.add('drawer-open');
@@ -225,6 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         if (!sideDrawer.classList.contains('is-open')) {
           drawerBackdrop.hidden = true;
+          sideDrawer.hidden = true;
         }
       }, 240);
       if (restoreFocus) drawerToggleBtn?.focus();

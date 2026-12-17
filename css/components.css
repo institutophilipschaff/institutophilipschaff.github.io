@@ -299,12 +299,18 @@ body.drawer-open {
   border-right: 2px solid #FFFFFF;
 }
 
+.drawer-backdrop[hidden],
+.side-drawer[hidden] {
+  display: none !important;
+}
+
 .drawer-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.65rem;
   min-height: var(--header-height);
-  padding: 0.65rem 1rem;
+  padding: 0.65rem 1rem 0.65rem 1.15rem;
   border-bottom: 1.5px solid var(--border-hairline);
 }
 
