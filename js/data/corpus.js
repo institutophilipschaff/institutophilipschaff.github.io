@@ -90,6 +90,7 @@ export const CORPUS_WORKS = [
     summary: 'Trechos selecionados e refinados da célebre Introdução de John W. Nevin (Mercersburg, 1845) à obra inaugural de Philip Schaff — abordando a origem do Discurso de Posse em Reading, o diálogo entre a teologia alemã e a vida prática americana, e a superação das falsas oposições entre espírito e forma, indivíduo e Igreja, Bíblia e tradição viva.',
     tags: ['Philip Schaff', 'John W. Nevin', 'Teologia de Mercersburg', 'Eclesiologia', 'Introdução'],
     featured: true,
+    hideFromCatalog: true,
     segments: [
       {
         num: '§ 1',

@@ -4,13 +4,14 @@
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js?v=20261218b';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261218c';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217f';
-import { createCatalogView } from './views/catalog.js?v=20261218b';
+import { createCatalogView } from './views/catalog.js?v=20261218c';
 import { createReaderView } from './views/reader.js?v=20261217f';
 
 const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
+const catalogWorks = CORPUS_WORKS.filter((work) => !work.hideFromCatalog);
 const readerWorks = CORPUS_WORKS.filter((work) => !work.pdf);
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -40,8 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3600);
   }
 
-  function getAllWorks() {
-    return CORPUS_WORKS;
+  function getCatalogWorks() {
+    return catalogWorks;
   }
 
   function getWorkById(id) {
@@ -146,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   createCatalogView({
-    getAllWorks,
+    getAllWorks: getCatalogWorks,
     onOpenReader: navigateToReader,
     onOpenCitation: openCitationModal
   });

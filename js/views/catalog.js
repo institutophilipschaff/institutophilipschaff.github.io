@@ -2,7 +2,7 @@
  * Visão do Catálogo Filtravel por Período e Idioma — Instituto Philip Schaff
  */
 
-import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218b';
+import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218c';
 import { escapeHtml } from '../utils/abnt.js?v=20261217f';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
