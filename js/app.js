@@ -291,7 +291,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const total = slides.length;
     if (total < 2) return;
 
-    const INTERVAL_MS = 5500;
+    const NORMAL_INTERVAL_MS = 6000;
+    const MANUAL_INTERVAL_MS = 15000;
     let current = 0;
     let timerId = null;
     let touchStartX = null;
@@ -308,41 +309,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function stopAuto() {
       if (timerId !== null) {
-        clearInterval(timerId);
+        clearTimeout(timerId);
         timerId = null;
       }
     }
 
-    function startAuto() {
+    function scheduleNext(delayMs = NORMAL_INTERVAL_MS) {
       stopAuto();
       if (document.hidden) return;
-      timerId = setInterval(() => {
+      timerId = setTimeout(() => {
+        timerId = null;
         const homeActive = document.getElementById('view-inicio')?.classList.contains('is-active');
         if (homeActive && !document.hidden) {
           goTo(current + 1);
         }
-      }, INTERVAL_MS);
+        scheduleNext(NORMAL_INTERVAL_MS);
+      }, delayMs);
     }
 
     prevBtn?.addEventListener('click', () => {
       goTo(current - 1);
-      startAuto();
+      scheduleNext(MANUAL_INTERVAL_MS);
     });
 
     nextBtn?.addEventListener('click', () => {
       goTo(current + 1);
-      startAuto();
+      scheduleNext(MANUAL_INTERVAL_MS);
     });
 
     carousel.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goTo(current - 1);
-        startAuto();
+        scheduleNext(MANUAL_INTERVAL_MS);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         goTo(current + 1);
-        startAuto();
+        scheduleNext(MANUAL_INTERVAL_MS);
       }
     });
 
@@ -355,17 +358,17 @@ document.addEventListener('DOMContentLoaded', () => {
       touchStartX = null;
       if (Math.abs(dx) > 40) {
         goTo(dx < 0 ? current + 1 : current - 1);
-        startAuto();
+        scheduleNext(MANUAL_INTERVAL_MS);
       }
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopAuto();
-      else startAuto();
+      else scheduleNext(NORMAL_INTERVAL_MS);
     });
 
     goTo(0);
-    startAuto();
+    scheduleNext(NORMAL_INTERVAL_MS);
   }
 
   initHomeQuoteCarousel();
