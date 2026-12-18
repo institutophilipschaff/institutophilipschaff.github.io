@@ -2,7 +2,7 @@
  * Visão do Catálogo Filtravel por Período e Idioma — Instituto Philip Schaff
  */
 
-import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261217f';
+import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218a';
 import { escapeHtml } from '../utils/abnt.js?v=20261217f';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
@@ -156,6 +156,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
               ${work.pdf ? `
                 <a class="btn btn-primary btn-sm" href="${escapeHtml(workLink)}">Ver edição</a>
                 <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}">Abrir PDF</a>
+                <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}" download>Baixar PDF</a>
               ` : `
                 <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
                   Ler em Texto Paralelo

@@ -39,6 +39,23 @@ export const CORPUS_WORKS = [
     }
   },
   {
+    id: 'a-pessoa-de-cristo',
+    title: 'A Pessoa de Cristo: O milagre da história',
+    originalTitle: 'The Person of Christ: The Miracle of History',
+    author: 'Philip Schaff',
+    year: 1866,
+    yearDisplay: 'Século XIX',
+    period: 'era-moderna',
+    language: 'en',
+    languageLabel: 'Inglês',
+    summary: 'Tratado apologético e cristológico de Philip Schaff com resposta a Strauss e Renan e coletânea de testemunhos de incrédulos. Edição consolidada em português brasileiro (ref. Nova York, 1866).',
+    tags: ['Cristologia', 'Philip Schaff', 'Strauss', 'Renan', 'Apologética', 'Português', 'PDF'],
+    pdf: {
+      path: 'assets/documents/a-pessoa-de-cristo.pdf',
+      pages: 189
+    }
+  },
+  {
     id: 'schaff-principio-protestantismo-introducao',
     title: 'O Princípio do Protestantismo: Introdução (Trechos Selecionados)',
     originalTitle: 'The Principle of Protestantism as Related to the Present State of the Church — Introduction (John W. Nevin)',
