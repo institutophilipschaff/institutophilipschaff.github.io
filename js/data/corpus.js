@@ -56,6 +56,23 @@ export const CORPUS_WORKS = [
     }
   },
   {
+    id: 'o-principio-do-protestantismo',
+    title: 'O Princípio do Protestantismo (Edição Integral)',
+    originalTitle: 'The Principle of Protestantism (Das Princip des Protestantismus)',
+    author: 'Philip Schaff',
+    year: 1845,
+    yearDisplay: 'Século XIX',
+    period: 'era-moderna',
+    language: 'en',
+    languageLabel: 'Inglês',
+    summary: 'Texto integral do tratado inaugural de Philip Schaff (1845), acompanhado da introdução de John W. Nevin e do aparato editorial da Lancaster Series (1964), em edição brasileira revista.',
+    tags: ['Philip Schaff', 'John W. Nevin', 'Teologia de Mercersburg', 'Reforma', 'Eclesiologia', 'Português', 'PDF'],
+    pdf: {
+      path: 'assets/documents/o-principio-do-protestantismo.pdf',
+      pages: 205
+    }
+  },
+  {
     id: 'schaff-principio-protestantismo-introducao',
     title: 'O Princípio do Protestantismo: Introdução (Trechos Selecionados)',
     originalTitle: 'The Principle of Protestantism as Related to the Present State of the Church — Introduction (John W. Nevin)',

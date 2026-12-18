@@ -4,10 +4,10 @@
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js?v=20261218a';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261218b';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217f';
-import { createCatalogView } from './views/catalog.js?v=20261218a';
+import { createCatalogView } from './views/catalog.js?v=20261218b';
 import { createReaderView } from './views/reader.js?v=20261217f';
 
 const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
