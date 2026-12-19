@@ -1,13 +1,13 @@
 /**
- * Visão do Catálogo Filtrável por Período — Instituto Philip Schaff
+ * Visão do Acervo de Obras Filtrável por Categoria Temática — Instituto Philip Schaff
  */
 
-import { PERIODS } from '../data/corpus.js?v=20261218i';
+import { BOOK_CATEGORIES } from '../data/corpus.js?v=20261218q';
 import { escapeHtml } from '../utils/abnt.js?v=20261218l';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
   const state = {
-    period: 'all',
+    category: 'all',
     query: '',
     sort: 'year-asc'
   };
@@ -16,13 +16,13 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
     search: document.getElementById('catalog-search'),
     sort: document.getElementById('catalog-sort'),
     clearBtn: document.getElementById('catalog-clear-filters'),
-    periodFilters: document.getElementById('catalog-period-filters'),
+    categoryFilters: document.getElementById('catalog-category-filters'),
     countStatus: document.getElementById('catalog-count-status'),
     grid: document.getElementById('catalog-grid')
   };
 
-  function getPeriodLabel(periodId) {
-    return PERIODS.find((p) => p.id === periodId)?.short || periodId;
+  function getCategoryLabel(categoryId) {
+    return BOOK_CATEGORIES.find((c) => c.id === categoryId)?.label || categoryId;
   }
 
   function normalizeSearch(value) {
@@ -30,22 +30,21 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
   }
 
   function renderFilterChips() {
-    if (els.periodFilters) {
-      const periodItems = [{ id: 'all', label: 'Todos os períodos' }, ...PERIODS];
-      els.periodFilters.innerHTML = periodItems
-        .map(
-          (p) =>
-            `<button type="button" class="filter-chip" data-filter-period="${escapeHtml(p.id)}" aria-pressed="${state.period === p.id}">${escapeHtml(p.label)}</button>`
-        )
-        .join('');
-    }
+    if (!els.categoryFilters) return;
+    const categoryItems = [{ id: 'all', label: 'Todas as categorias' }, ...BOOK_CATEGORIES];
+    els.categoryFilters.innerHTML = categoryItems
+      .map(
+        (c) =>
+          `<button type="button" class="filter-chip" data-filter-category="${escapeHtml(c.id)}" aria-pressed="${state.category === c.id}">${escapeHtml(c.label)}</button>`
+      )
+      .join('');
   }
 
   function filterAndSort(works) {
     const q = normalizeSearch(state.query.trim());
 
     const filtered = works.filter((w) => {
-      if (state.period !== 'all' && w.period !== state.period) return false;
+      if (state.category !== 'all' && w.category !== state.category) return false;
       if (q) {
         const haystack = normalizeSearch([
           w.title,
@@ -53,6 +52,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
           w.author,
           w.summary,
           w.yearDisplay,
+          w.categoryLabel,
           ...(w.tags || [])
         ].join(' '));
         if (!haystack.includes(q)) return false;
@@ -104,8 +104,8 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       els.grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>Nenhuma obra encontrada</h3>
-          <p>Não há obras correspondentes à combinação atual de período e busca.</p>
-          <button type="button" class="btn btn-secondary" id="catalog-empty-reset">Limpar filtros do catálogo</button>
+          <p>Não há obras correspondentes à combinação atual de categoria e busca.</p>
+          <button type="button" class="btn btn-secondary" id="catalog-empty-reset">Limpar filtros do acervo</button>
         </div>
       `;
       document.getElementById('catalog-empty-reset')?.addEventListener('click', resetFilters);
@@ -115,11 +115,12 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
     els.grid.innerHTML = visible
       .map((work) => {
         const workLink = `#leitor/${encodeURIComponent(work.id)}`;
+        const catLabel = work.categoryLabel || getCategoryLabel(work.category);
         return `
           <article class="work-card" aria-labelledby="work-title-${escapeHtml(work.id)}">
             <div class="work-card-meta">
               <span class="badge">${escapeHtml(work.yearDisplay || String(work.year))}</span>
-              <span class="badge">${escapeHtml(getPeriodLabel(work.period))}</span>
+              ${catLabel ? `<span class="badge badge-lang">${escapeHtml(catLabel)}</span>` : ''}
               <span class="badge">Edição em português</span>
             </div>
             <h2 class="work-card-title" id="work-title-${escapeHtml(work.id)}">
@@ -143,7 +144,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
   }
 
   function resetFilters() {
-    state.period = 'all';
+    state.category = 'all';
     state.query = '';
     state.sort = 'year-asc';
     if (els.search) els.search.value = '';
@@ -164,10 +165,10 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
 
     els.clearBtn?.addEventListener('click', resetFilters);
 
-    els.periodFilters?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter-period]');
+    els.categoryFilters?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter-category]');
       if (!btn) return;
-      state.period = btn.getAttribute('data-filter-period');
+      state.category = btn.getAttribute('data-filter-category');
       render();
     });
 

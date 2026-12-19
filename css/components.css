@@ -697,6 +697,21 @@ body.drawer-open {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.catalog-controls > .filter-group {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.catalog-controls > .filter-group .field-label {
+  margin-bottom: 0;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 

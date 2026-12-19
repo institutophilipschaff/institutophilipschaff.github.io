@@ -199,9 +199,8 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
       els.paper.innerHTML = `
         <header class="reader-edition-header">
           <div class="work-card-meta">
-            <span class="badge">${escapeHtml(isArticle ? (work.category || 'Artigo') : getPeriodName(work.period))}</span>
-            ${isArticle && work.yearDisplay ? `<span class="badge">${escapeHtml(work.yearDisplay)}</span>` : ''}
-            <span class="badge badge-lang">Original: ${escapeHtml(work.languageLabel || work.language)}</span>
+            <span class="badge">${escapeHtml(isArticle ? (work.category || 'Artigo') : (work.categoryLabel || getPeriodName(work.period)))}</span>
+            ${work.yearDisplay ? `<span class="badge">${escapeHtml(work.yearDisplay)}</span>` : ''}
             ${totalPages ? `<span class="badge">${escapeHtml(totalPages)} páginas</span>` : ''}
             <span class="badge">${chapters.length} ${chapters.length === 1 ? 'seção' : 'seções'}</span>
           </div>

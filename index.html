@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="css/tokens.css?v=20261217c" />
   <link rel="stylesheet" href="css/base.css?v=20261217c" />
-  <link rel="stylesheet" href="css/components.css?v=20261218l" />
+  <link rel="stylesheet" href="css/components.css?v=20261218q" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -351,7 +351,7 @@
           <div>
             <span class="kicker">Biblioteca Digital</span>
             <h1 id="catalog-heading">Acervo de obras</h1>
-            <p>Filtre por período histórico ou pesquise por autor, tema e título.</p>
+            <p>Filtre por categoria temática ou pesquise por autor, assunto e título.</p>
           </div>
         </div>
 
@@ -363,7 +363,7 @@
                 type="search"
                 id="catalog-search"
                 class="input"
-                placeholder="Buscar por título, autor, século ou tema..."
+                placeholder="Buscar por título, autor, assunto ou tema..."
                 autocomplete="off"
               />
             </div>
@@ -376,14 +376,14 @@
                 <option value="author-asc">Autor (A–Z)</option>
               </select>
             </div>
-            <button type="button" class="btn btn-secondary" id="catalog-clear-filters">Limpar filtros</button>
+            <div style="align-self:end;">
+              <button type="button" class="btn btn-secondary" id="catalog-clear-filters">Limpar filtros</button>
+            </div>
           </div>
 
-          <div class="filter-row">
-            <div class="filter-group" role="group" aria-label="Filtrar por período histórico">
-              <span class="filter-group-label">Período:</span>
-              <div id="catalog-period-filters" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
-            </div>
+          <div class="filter-group">
+            <span class="field-label">Categoria</span>
+            <div class="filter-chips" id="catalog-category-filters" role="group" aria-label="Filtrar obras por categoria temática"></div>
           </div>
         </div>
 
@@ -654,6 +654,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=20261218p"></script>
+  <script type="module" src="js/app.js?v=20261218q"></script>
 </body>
 </html>
