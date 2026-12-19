@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="css/tokens.css?v=20261217c" />
   <link rel="stylesheet" href="css/base.css?v=20261217c" />
-  <link rel="stylesheet" href="css/components.css?v=20261218i" />
+  <link rel="stylesheet" href="css/components.css?v=20261218l" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -170,6 +170,16 @@
           <rect x="14" y="14" width="7" height="7" rx="1" />
         </svg>
         <span>Acervo de obras</span>
+      </a>
+
+      <a href="#artigos" class="drawer-link" data-nav-view="artigos">
+        <svg class="drawer-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+        <span>Artigos</span>
       </a>
 
       <a href="#leitor" class="drawer-link" data-nav-view="leitor">
@@ -432,6 +442,59 @@
     </section>
 
     <!-- ===================================================================
+         VIEW: ARTIGOS E ESTUDOS SOBRE PHILIP SCHAFF
+         =================================================================== -->
+    <section id="view-artigos" class="view-section" aria-labelledby="articles-heading">
+      <div class="container">
+        <div class="section-head" id="artigos-acervo" tabindex="-1">
+          <div>
+            <span class="kicker">Estudos &amp; Recepção Crítica</span>
+            <h1 id="articles-heading">Artigos</h1>
+            <p>Resenhas históricas contemporâneas e ensaios acadêmicos dedicados à vida, à teologia, à historiografia e ao legado de Philip Schaff, traduzidos integralmente para o português.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls" role="search" aria-label="Filtros da seção de artigos">
+          <div class="catalog-search-row">
+            <div>
+              <label for="articles-search" class="field-label">Buscar artigos</label>
+              <input
+                type="search"
+                id="articles-search"
+                class="input"
+                placeholder="Buscar por título, autor, tema ou revista..."
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <label for="articles-sort" class="field-label">Ordenar por</label>
+              <select id="articles-sort" class="select">
+                <option value="year-desc">Cronologia (mais recente → antigo)</option>
+                <option value="year-asc">Cronologia (mais antigo → recente)</option>
+                <option value="title-asc">Título (A–Z)</option>
+                <option value="author-asc">Autor (A–Z)</option>
+              </select>
+            </div>
+            <div style="align-self:end;">
+              <button type="button" class="btn btn-secondary" id="articles-clear-filters">Limpar filtros</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="field-label">Categoria</span>
+            <div class="filter-chips" id="articles-category-filters" role="group" aria-label="Filtrar artigos por categoria"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;font-size:0.9rem;color:var(--text-muted);">
+          <p id="articles-count-status" style="margin:0;" aria-live="polite"></p>
+        </div>
+
+        <div class="catalog-grid" id="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
          VIEW 2: LEITOR IMERSIVO POR CAPÍTULOS + SUMÁRIO + ABNT + PDF
          =================================================================== -->
     <section id="view-leitor" class="view-section" aria-labelledby="reader-section-label">
@@ -595,6 +658,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=20261218k"></script>
+  <script type="module" src="js/app.js?v=20261218l"></script>
 </body>
 </html>

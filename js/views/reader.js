@@ -5,7 +5,7 @@
  */
 
 import { PERIODS } from '../data/corpus.js?v=20261218i';
-import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js?v=20261218i';
+import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js?v=20261218l';
 
 const STORAGE_KEY_PREFIX = 'ips_reader_chapter_v1_';
 
@@ -63,12 +63,19 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
       return;
     }
     els.workSelect.disabled = false;
-    els.workSelect.innerHTML = works
-      .map(
-        (w) =>
-          `<option value="${escapeHtml(w.id)}" ${w.id === state.workId ? 'selected' : ''}>${escapeHtml(w.title)}</option>`
-      )
-      .join('');
+    const books = works.filter((w) => w.kind !== 'article');
+    const articles = works.filter((w) => w.kind === 'article');
+    const renderOpt = (w) =>
+      `<option value="${escapeHtml(w.id)}" ${w.id === state.workId ? 'selected' : ''}>${escapeHtml(w.title)}</option>`;
+
+    if (books.length && articles.length) {
+      els.workSelect.innerHTML = `
+        <optgroup label="Obras (Livros)">${books.map(renderOpt).join('')}</optgroup>
+        <optgroup label="Artigos e Estudos">${articles.map(renderOpt).join('')}</optgroup>
+      `;
+    } else {
+      els.workSelect.innerHTML = works.map(renderOpt).join('');
+    }
   }
 
   function populateChapterControls(bookData) {
@@ -146,7 +153,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     if (state.bookCache.has(work.id)) {
       return state.bookCache.get(work.id);
     }
-    const url = `${work.bookDataPath}?v=20261218i`;
+    const url = `${work.bookDataPath}?v=20261218l`;
     const res = await fetch(url);
     if (!res.ok) {
       throw new Error(`Falha ao carregar texto da obra (${res.status})`);
@@ -163,6 +170,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
         if (!text) return '';
         if (block.type === 'h2') return `<h3 class="book-subheading-major">${text}</h3>`;
         if (block.type === 'h3') return `<h4 class="book-subheading">${text}</h4>`;
+        if (block.type === 'quote') return `<blockquote class="book-blockquote"><p>${text}</p></blockquote>`;
         return `<p>${text}</p>`;
       })
       .join('');
@@ -182,14 +190,20 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     const pageRange = chapter.startPage === chapter.endPage
       ? `p. ${chapter.startPage}`
       : `pp. ${chapter.startPage}–${chapter.endPage}`;
+    const isArticle = work.kind === 'article';
+    const totalPages = work.pages || work.pdf?.pages || bookData.totalPages;
+    const backHref = isArticle ? '#artigos' : '#catalogo';
+    const backLabel = isArticle ? 'Voltar aos artigos' : 'Voltar ao acervo';
+
     if (els.paper) {
       els.paper.innerHTML = `
         <header class="reader-edition-header">
           <div class="work-card-meta">
-            <span class="badge">${escapeHtml(getPeriodName(work.period))}</span>
+            <span class="badge">${escapeHtml(isArticle ? (work.category || 'Artigo') : getPeriodName(work.period))}</span>
+            ${isArticle && work.yearDisplay ? `<span class="badge">${escapeHtml(work.yearDisplay)}</span>` : ''}
             <span class="badge badge-lang">Original: ${escapeHtml(work.languageLabel || work.language)}</span>
-            ${work.pdf?.pages ? `<span class="badge">${escapeHtml(work.pdf.pages)} páginas</span>` : ''}
-            <span class="badge">${chapters.length} seções</span>
+            ${totalPages ? `<span class="badge">${escapeHtml(totalPages)} páginas</span>` : ''}
+            <span class="badge">${chapters.length} ${chapters.length === 1 ? 'seção' : 'seções'}</span>
           </div>
           <h2>${escapeHtml(work.title)}</h2>
           <p class="reader-original-title" lang="${escapeHtml(work.language || 'und')}">${escapeHtml(work.originalTitle || '')}</p>
@@ -219,7 +233,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             ${renderBlocksHtml(chapter.blocks)}
           </div>
 
-          <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+          <nav class="chapter-nav" aria-label="Navegação entre seções">
             ${
               prevChapter
                 ? `<button type="button" class="btn btn-secondary chapter-nav-btn" data-jump-chapter="${escapeHtml(prevChapter.id)}">
@@ -232,7 +246,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
                 ? `<button type="button" class="btn btn-primary chapter-nav-btn chapter-nav-next" data-jump-chapter="${escapeHtml(nextChapter.id)}">
                     Próximo: ${escapeHtml(nextChapter.shortTitle || nextChapter.title)} →
                   </button>`
-                : `<a href="#catalogo" class="btn btn-secondary chapter-nav-btn chapter-nav-next">Voltar ao acervo</a>`
+                : `<a href="${backHref}" class="btn btn-secondary chapter-nav-btn chapter-nav-next">${backLabel}</a>`
             }
           </nav>
         </div>

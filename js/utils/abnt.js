@@ -64,20 +64,27 @@ export function generateAbntCitations(work, options = {}) {
     : `<strong>${escapeHtml(main)}</strong>`;
   const titlePlain = sub ? `${main}: ${sub}` : main;
 
+  const isArticle = work.kind === 'article';
   const isBookEdition = Boolean(work.bookDataPath || work.pdf);
   const originalYear = work.year ? String(work.year) : (work.yearDisplay || '');
   const originalInfo = originalYear ? ` (ed. original: ${originalYear})` : '';
-  const editionRole = isBookEdition ? 'Tradução e edição digital' : 'Tradução bilíngue e notas críticas';
+  const editionRole = isArticle
+    ? 'Tradução integral em português'
+    : (isBookEdition ? 'Tradução e edição digital' : 'Tradução bilíngue e notas críticas');
+  const journalSegmentHtml = isArticle && work.journal ? ` <em>${escapeHtml(work.journal)}</em>.` : '';
+  const journalSegmentPlain = isArticle && work.journal ? ` ${work.journal}.` : '';
+
+  const authorWithDot = authorEntry.endsWith('.') ? authorEntry : `${authorEntry}.`;
 
   const fullHtml =
-    `${escapeHtml(authorEntry)}. ${titleHtml}. ` +
+    `${escapeHtml(authorWithDot)} ${titleHtml}.${journalSegmentHtml} ` +
     `${editionRole}: ${escapeHtml(translator)}. ` +
     `<em>Instituto Philip Schaff</em>, ${pubYear}${escapeHtml(originalInfo)}. ` +
     `Disponível em: &lt;<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>&gt;. ` +
     `Acesso em: ${escapeHtml(accessDate)}.`;
 
   const fullPlain =
-    `${authorEntry}. ${titlePlain}. ` +
+    `${authorWithDot} ${titlePlain}.${journalSegmentPlain} ` +
     `${editionRole}: ${translator}. ` +
     `Instituto Philip Schaff, ${pubYear}${originalInfo}. ` +
     `Disponível em: ${url}. Acesso em: ${accessDate}.`;
@@ -90,10 +97,12 @@ export function generateAbntCitations(work, options = {}) {
     : `${work.author || inTextAuthor} (${pubYear}, § ${work.segments?.[0]?.num || '1'})`;
 
   const bibKey = (work.id || 'schaff_traducao').replace(/[^a-zA-Z0-9_]/g, '_');
+  const bibType = isArticle ? 'article' : 'book';
   const bibtex = [
-    `@book{${bibKey}_${pubYear},`,
+    `@${bibType}{${bibKey}_${pubYear},`,
     `  author       = {${authorEntry}},`,
     `  title        = {${titlePlain}},`,
+    ...(isArticle && work.journal ? [`  journal      = {${work.journal}},`] : []),
     `  translator   = {${translator}},`,
     `  publisher    = {Instituto Philip Schaff},`,
     `  year         = {${pubYear}},`,

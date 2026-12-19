@@ -5,14 +5,17 @@
  */
 
 import { CORPUS_WORKS } from './data/corpus.js?v=20261218i';
+import { CORPUS_ARTICLES } from './data/articles.js?v=20261218l';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
-import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218i';
+import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218l';
 import { createCatalogView } from './views/catalog.js?v=20261218k';
-import { createReaderView } from './views/reader.js?v=20261218k';
+import { createArticlesView } from './views/articles.js?v=20261218l';
+import { createReaderView } from './views/reader.js?v=20261218l';
 
-const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
+const VIEWS = ['inicio', 'catalogo', 'artigos', 'leitor', 'sobre'];
 const catalogWorks = CORPUS_WORKS.filter((work) => !work.hideFromCatalog);
-const readerWorks = CORPUS_WORKS.filter((work) => Boolean(work.bookDataPath || work.segments?.length));
+const allItems = [...CORPUS_WORKS, ...CORPUS_ARTICLES];
+const readerWorks = allItems.filter((work) => Boolean(work.bookDataPath || work.segments?.length));
 
 document.addEventListener('DOMContentLoaded', () => {
   let lastFocusedBeforeModal = null;
@@ -45,8 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return catalogWorks;
   }
 
+  function getAllArticles() {
+    return CORPUS_ARTICLES;
+  }
+
   function getWorkById(id) {
-    return CORPUS_WORKS.find((w) => w.id === id) || null;
+    return allItems.find((w) => w.id === id) || null;
   }
 
   // Inicializa gerenciador de acessibilidade (4 temas + tipografia + escala + espaçamento)
@@ -148,6 +155,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   createCatalogView({
     getAllWorks: getCatalogWorks,
+    onOpenReader: navigateToReader,
+    onOpenCitation: openCitationModal
+  });
+
+  createArticlesView({
+    getAllArticles,
     onOpenReader: navigateToReader,
     onOpenCitation: openCitationModal
   });
