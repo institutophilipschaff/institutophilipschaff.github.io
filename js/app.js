@@ -5,7 +5,7 @@
  */
 
 import { CORPUS_WORKS } from './data/corpus.js?v=20261218i';
-import { CORPUS_ARTICLES } from './data/articles.js?v=20261218l';
+import { CORPUS_ARTICLES } from './data/articles.js?v=20261218p';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218l';
 import { createCatalogView } from './views/catalog.js?v=20261218n';
