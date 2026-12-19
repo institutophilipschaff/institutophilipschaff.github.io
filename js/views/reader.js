@@ -27,8 +27,6 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     toggleTocBtn: document.getElementById('btn-toggle-toc'),
     focusModeBtn: document.getElementById('btn-focus-mode'),
     citeBtn: document.getElementById('btn-reader-cite'),
-    pdfBtn: document.getElementById('btn-reader-pdf'),
-    printBtn: document.getElementById('btn-reader-print'),
     layout: document.getElementById('reader-layout'),
     paper: document.getElementById('reader-paper'),
     tocList: document.getElementById('toc-panel-list'),
@@ -303,8 +301,6 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
       state.chapterId = null;
       populateWorkSelect();
       if (els.citeBtn) els.citeBtn.disabled = true;
-      if (els.printBtn) els.printBtn.disabled = true;
-      if (els.pdfBtn) els.pdfBtn.hidden = true;
       if (els.paper) {
         els.paper.innerHTML = `
           <div class="empty-state" style="border:none;padding:2.5rem 1rem;">
@@ -327,16 +323,6 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     setTocOpen(state.tocOpen);
 
     if (els.citeBtn) els.citeBtn.disabled = false;
-    if (els.printBtn) els.printBtn.disabled = false;
-    if (els.pdfBtn) {
-      if (work.pdf?.path) {
-        els.pdfBtn.hidden = false;
-        els.pdfBtn.href = work.pdf.path;
-        els.pdfBtn.setAttribute('download', '');
-      } else {
-        els.pdfBtn.hidden = true;
-      }
-    }
 
     if (!state.bookCache.has(work.id)) {
       if (els.chapterSelect) {
@@ -454,10 +440,6 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
 
     els.citeBtn?.addEventListener('click', () => {
       if (state.workId) onOpenCitation(state.workId);
-    });
-
-    els.printBtn?.addEventListener('click', () => {
-      window.print();
     });
 
     window.addEventListener('scroll', updateReadingProgress, { passive: true });

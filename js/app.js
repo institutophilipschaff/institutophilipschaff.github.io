@@ -8,7 +8,7 @@ import { CORPUS_WORKS } from './data/corpus.js?v=20261218i';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218i';
 import { createCatalogView } from './views/catalog.js?v=20261218i';
-import { createReaderView } from './views/reader.js?v=20261218i';
+import { createReaderView } from './views/reader.js?v=20261218j';
 
 const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
 const catalogWorks = CORPUS_WORKS.filter((work) => !work.hideFromCatalog);
