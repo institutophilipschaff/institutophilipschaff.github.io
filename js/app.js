@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Inicializa gerenciador de acessibilidade (4 temas + tipografia + escala + espaçamento)
-  createA11yManager({ onAnnounce: showToast });
+  createA11yManager({ onAnnounce: announce });
 
   // Modal de Citação ABNT
   const abntModal = document.getElementById('abnt-modal');
