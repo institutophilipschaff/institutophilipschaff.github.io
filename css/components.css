@@ -339,6 +339,12 @@ body.drawer-open {
   color: var(--text-muted);
 }
 
+.drawer-section-label-spaced {
+  margin-top: 0.65rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
 .drawer-link {
   display: flex;
   align-items: center;
