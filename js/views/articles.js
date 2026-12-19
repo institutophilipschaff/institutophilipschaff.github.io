@@ -119,7 +119,7 @@ export function createArticlesView({ getAllArticles, onOpenReader, onOpenCitatio
             </div>
             <div class="work-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-open-article="${escapeHtml(art.id)}">
-                Ler no Leitor
+                Leitura completa
               </button>
               <button type="button" class="btn btn-secondary btn-sm" data-cite-article="${escapeHtml(art.id)}" aria-label="Gerar citação ABNT de ${escapeHtml(art.title)}">
                 Citar (ABNT)

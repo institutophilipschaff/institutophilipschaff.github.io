@@ -8,8 +8,8 @@ import { CORPUS_WORKS } from './data/corpus.js?v=20261218i';
 import { CORPUS_ARTICLES } from './data/articles.js?v=20261218l';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
 import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218l';
-import { createCatalogView } from './views/catalog.js?v=20261218m';
-import { createArticlesView } from './views/articles.js?v=20261218l';
+import { createCatalogView } from './views/catalog.js?v=20261218n';
+import { createArticlesView } from './views/articles.js?v=20261218n';
 import { createReaderView } from './views/reader.js?v=20261218l';
 
 const VIEWS = ['inicio', 'catalogo', 'artigos', 'leitor', 'sobre'];

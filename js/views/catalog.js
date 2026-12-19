@@ -133,7 +133,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
             </div>
             <div class="work-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
-                Ler no Leitor
+                Leitura completa
               </button>
             </div>
           </article>
