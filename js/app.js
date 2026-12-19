@@ -4,15 +4,15 @@
  * modal acessível de citações ABNT e notificações via ARIA live region.
  */
 
-import { CORPUS_WORKS } from './data/corpus.js?v=20261218c';
+import { CORPUS_WORKS } from './data/corpus.js?v=20261218i';
 import { createA11yManager } from './utils/a11y.js?v=20261217c';
-import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261217f';
-import { createCatalogView } from './views/catalog.js?v=20261218c';
-import { createReaderView } from './views/reader.js?v=20261217f';
+import { generateAbntCitations, copyToClipboard } from './utils/abnt.js?v=20261218i';
+import { createCatalogView } from './views/catalog.js?v=20261218i';
+import { createReaderView } from './views/reader.js?v=20261218i';
 
 const VIEWS = ['inicio', 'catalogo', 'leitor', 'sobre'];
 const catalogWorks = CORPUS_WORKS.filter((work) => !work.hideFromCatalog);
-const readerWorks = CORPUS_WORKS.filter((work) => !work.pdf);
+const readerWorks = CORPUS_WORKS.filter((work) => Boolean(work.bookDataPath || work.segments?.length));
 
 document.addEventListener('DOMContentLoaded', () => {
   let lastFocusedBeforeModal = null;
@@ -236,11 +236,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Roteador por hash
   function applyRoute({ focusContent = false } = {}) {
     const rawHash = window.location.hash.slice(1);
-    const [routeRaw, paramRaw] = rawHash.split('/');
+    const [routeRaw, paramRaw, chapterRaw] = rawHash.split('/');
     const anchor = document.getElementById(rawHash);
     const catalogTarget = catalogSection?.contains(anchor) ? anchor : null;
     const viewName = VIEWS.includes(routeRaw) ? routeRaw : (catalogTarget ? 'catalogo' : 'inicio');
     const param = paramRaw ? decodeURIComponent(paramRaw) : null;
+    const chapterParam = chapterRaw ? decodeURIComponent(chapterRaw) : null;
 
     if (viewName !== 'leitor') {
       readerView.exitFocusMode();
@@ -266,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (viewName === 'leitor') {
       const targetId = param || readerView.getCurrentWorkId() || readerWorks[0]?.id;
-      readerView.openWork(targetId);
+      readerView.openWork(targetId, chapterParam);
     }
 
     setDrawerOpen(false);

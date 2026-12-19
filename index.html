@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="css/tokens.css?v=20261217c" />
   <link rel="stylesheet" href="css/base.css?v=20261217c" />
-  <link rel="stylesheet" href="css/components.css?v=20261218h" />
+  <link rel="stylesheet" href="css/components.css?v=20261218i" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -396,7 +396,8 @@
               <p class="volume-edition">Edição consolidada · Tradução de estudo em português brasileiro · 872 páginas</p>
             </div>
             <div class="volume-actions">
-              <a class="btn btn-primary" href="assets/documents/historia-da-igreja-crista-vol-1.pdf">Abrir PDF completo</a>
+              <a class="btn btn-primary" href="#leitor/historia-da-igreja-crista-vol-1">Ler no Leitor</a>
+              <a class="btn btn-secondary" href="assets/documents/historia-da-igreja-crista-vol-1.pdf">Abrir PDF completo</a>
               <a class="btn btn-secondary" href="assets/documents/historia-da-igreja-crista-vol-1.pdf" download>Baixar PDF</a>
             </div>
           </div>
@@ -411,7 +412,8 @@
               <p class="volume-edition">Edição consolidada · Tradução acadêmica em português brasileiro · 189 páginas</p>
             </div>
             <div class="volume-actions">
-              <a class="btn btn-primary" href="assets/documents/a-pessoa-de-cristo.pdf">Abrir PDF completo</a>
+              <a class="btn btn-primary" href="#leitor/a-pessoa-de-cristo">Ler no Leitor</a>
+              <a class="btn btn-secondary" href="assets/documents/a-pessoa-de-cristo.pdf">Abrir PDF completo</a>
               <a class="btn btn-secondary" href="assets/documents/a-pessoa-de-cristo.pdf" download>Baixar PDF</a>
             </div>
           </div>
@@ -426,7 +428,8 @@
               <p class="volume-edition">Edição brasileira revista · Texto integral em português · 205 páginas</p>
             </div>
             <div class="volume-actions">
-              <a class="btn btn-primary" href="assets/documents/o-principio-do-protestantismo.pdf">Abrir PDF completo</a>
+              <a class="btn btn-primary" href="#leitor/o-principio-do-protestantismo">Ler no Leitor</a>
+              <a class="btn btn-secondary" href="assets/documents/o-principio-do-protestantismo.pdf">Abrir PDF completo</a>
               <a class="btn btn-secondary" href="assets/documents/o-principio-do-protestantismo.pdf" download>Baixar PDF</a>
             </div>
           </div>
@@ -435,10 +438,10 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 2: LEITOR IMERSIVO BILÍNGUE + NOTAS CLICÁVEIS + ABNT
+         VIEW 2: LEITOR IMERSIVO POR CAPÍTULOS + SUMÁRIO + ABNT + PDF
          =================================================================== -->
     <section id="view-leitor" class="view-section" aria-labelledby="reader-section-label">
-      <span id="reader-section-label" class="sr-only">Leitor Imersivo com Texto Paralelo Bilíngue</span>
+      <span id="reader-section-label" class="sr-only">Leitor Imersivo das Obras do Instituto Philip Schaff</span>
       <div class="reader-progress-track" aria-hidden="true">
         <div class="reader-progress-bar" id="reader-progress-bar"></div>
       </div>
@@ -449,36 +452,34 @@
             <label for="reader-work-select" class="sr-only">Selecionar obra no leitor</label>
             <select id="reader-work-select" class="select reader-work-select"></select>
 
-            <div class="segmented-control" role="group" aria-label="Modo de exibição do texto">
-              <button type="button" class="segmented-btn" data-reader-mode="parallel" aria-pressed="true">Paralelo</button>
-              <button type="button" class="segmented-btn" data-reader-mode="translation" aria-pressed="false">Português</button>
-              <button type="button" class="segmented-btn" data-reader-mode="original" aria-pressed="false">Original</button>
-            </div>
+            <label for="reader-chapter-select" class="sr-only">Selecionar capítulo ou seção</label>
+            <select id="reader-chapter-select" class="select reader-chapter-select"></select>
           </div>
 
           <div class="reader-toolbar-group">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-notes" aria-pressed="true">Painel de Notas</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-toc" aria-pressed="true">Sumário</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-focus-mode" aria-pressed="false">Modo Foco</button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-reader-cite">Citar (ABNT)</button>
+            <a class="btn btn-secondary btn-sm" id="btn-reader-pdf" href="#" download hidden>Baixar PDF</a>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reader-print">Imprimir</button>
           </div>
         </div>
 
         <div class="reader-layout" id="reader-layout">
-          <article class="reader-paper" id="reader-paper" data-mode="parallel"></article>
+          <article class="reader-paper" id="reader-paper"></article>
 
-          <aside class="notes-panel" aria-labelledby="notes-panel-heading">
+          <aside class="notes-panel" aria-labelledby="toc-panel-heading">
             <div class="notes-panel-header">
               <div>
-                <h3 id="notes-panel-heading" style="font-size:1.15rem;">Notas Críticas</h3>
-                <span id="notes-panel-count" style="font-size:0.8rem;color:var(--text-muted);"></span>
+                <h3 id="toc-panel-heading" style="font-size:1.15rem;">Sumário da Obra</h3>
+                <span id="toc-panel-count" style="font-size:0.8rem;color:var(--text-muted);"></span>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm notes-drawer-close" id="btn-close-notes-panel" aria-label="Ocultar painel de notas">Ocultar</button>
+              <button type="button" class="btn btn-ghost btn-sm notes-drawer-close" id="btn-close-toc-panel" aria-label="Ocultar sumário">Ocultar</button>
             </div>
             <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1rem;">
-              Clique em qualquer marcador numérico <strong>[1]</strong> no texto em português para inspecionar o comentário filológico ou histórico correspondente.
+              Selecione qualquer seção abaixo para navegar pelo livro. Use <strong>Aa Acessibilidade</strong> no topo para ajustar tema, fonte e espaçamento.
             </p>
-            <div id="notes-panel-list"></div>
+            <div id="toc-panel-list"></div>
           </aside>
         </div>
       </div>
@@ -602,6 +603,6 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=20261218d"></script>
+  <script type="module" src="js/app.js?v=20261218i"></script>
 </body>
 </html>

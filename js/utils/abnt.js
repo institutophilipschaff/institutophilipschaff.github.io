@@ -64,34 +64,40 @@ export function generateAbntCitations(work, options = {}) {
     : `<strong>${escapeHtml(main)}</strong>`;
   const titlePlain = sub ? `${main}: ${sub}` : main;
 
-  const originalInfo = work.yearDisplay ? ` (${work.yearDisplay})` : '';
+  const isBookEdition = Boolean(work.bookDataPath || work.pdf);
+  const originalYear = work.year ? String(work.year) : (work.yearDisplay || '');
+  const originalInfo = originalYear ? ` (ed. original: ${originalYear})` : '';
+  const editionRole = isBookEdition ? 'Tradução e edição digital' : 'Tradução bilíngue e notas críticas';
 
   const fullHtml =
     `${escapeHtml(authorEntry)}. ${titleHtml}. ` +
-    `Tradução bilíngue e notas críticas: ${escapeHtml(translator)}. ` +
+    `${editionRole}: ${escapeHtml(translator)}. ` +
     `<em>Instituto Philip Schaff</em>, ${pubYear}${escapeHtml(originalInfo)}. ` +
     `Disponível em: &lt;<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>&gt;. ` +
     `Acesso em: ${escapeHtml(accessDate)}.`;
 
   const fullPlain =
     `${authorEntry}. ${titlePlain}. ` +
-    `Tradução bilíngue e notas críticas: ${translator}. ` +
+    `${editionRole}: ${translator}. ` +
     `Instituto Philip Schaff, ${pubYear}${originalInfo}. ` +
     `Disponível em: ${url}. Acesso em: ${accessDate}.`;
 
-  const firstSeg = work.segments && work.segments[0] ? work.segments[0].num : '1';
-  const inTextParenthetical = `(${inTextAuthor}, ${pubYear}, § ${firstSeg})`;
-  const inTextNarrative = `${work.author || inTextAuthor} (${pubYear}, § ${firstSeg})`;
+  const inTextParenthetical = isBookEdition
+    ? `(${inTextAuthor}, ${pubYear})`
+    : `(${inTextAuthor}, ${pubYear}, § ${work.segments?.[0]?.num || '1'})`;
+  const inTextNarrative = isBookEdition
+    ? `${work.author || inTextAuthor} (${pubYear})`
+    : `${work.author || inTextAuthor} (${pubYear}, § ${work.segments?.[0]?.num || '1'})`;
 
   const bibKey = (work.id || 'schaff_traducao').replace(/[^a-zA-Z0-9_]/g, '_');
   const bibtex = [
-    `@misc{${bibKey}_${pubYear},`,
+    `@book{${bibKey}_${pubYear},`,
     `  author       = {${authorEntry}},`,
     `  title        = {${titlePlain}},`,
     `  translator   = {${translator}},`,
-    `  howpublished = {Instituto Philip Schaff},`,
+    `  publisher    = {Instituto Philip Schaff},`,
     `  year         = {${pubYear}},`,
-    `  note         = {Fonte original: ${work.yearDisplay || 's.d.'}. Acesso em: ${accessDate}},`,
+    `  note         = {Fonte original: ${originalYear || 's.d.'}. Acesso em: ${accessDate}},`,
     `  url          = {${url}}`,
     `}`
   ].join('\n');

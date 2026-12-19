@@ -1,49 +1,59 @@
 /**
- * Leitor Imersivo com Texto Paralelo Bilíngue, Notas Clicáveis e Citação ABNT
- * Instituto Philip Schaff — Traduções de História da Igreja
+ * Leitor Imersivo por Capítulos — Instituto Philip Schaff
+ * Leitura em texto corrido com temas de acessibilidade, controle tipográfico,
+ * sumário lateral, Modo Foco, citação ABNT e download de PDF.
  */
 
-import { PERIODS } from '../data/corpus.js?v=20261217f';
-import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js?v=20261217f';
+import { PERIODS } from '../data/corpus.js?v=20261218i';
+import { escapeHtml, generateAbntCitations, copyToClipboard } from '../utils/abnt.js?v=20261218i';
 
-export function formatTranslationWithNotes(text, notes = [], prefix = 'reader') {
-  const escaped = escapeHtml(text || '');
-  return escaped.replace(/\[(\d+)\]/g, (match, numStr) => {
-    const id = Number(numStr);
-    const note = notes.find((n) => Number(n.id) === id);
-    if (!note) return match;
-    const label = `Abrir nota crítica ${id}: ${note.lemma || note.type || 'Nota'}`;
-    return `<button type="button" class="note-ref" id="${prefix}-note-ref-${id}" data-note-id="${id}" aria-expanded="false" aria-controls="${prefix}-note-card-${id}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${id}</button>`;
-  });
-}
+const STORAGE_KEY_PREFIX = 'ips_reader_chapter_v1_';
 
 export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onNotify }) {
   const state = {
     workId: null,
-    mode: 'parallel', // 'parallel' | 'translation' | 'original'
-    notesOpen: true,
-    activeNoteId: null,
-    focusMode: false
+    chapterId: null,
+    tocOpen: true,
+    focusMode: false,
+    bookCache: new Map(),
+    renderToken: 0
   };
 
   const els = {
     section: document.getElementById('view-leitor'),
     progressBar: document.getElementById('reader-progress-bar'),
     workSelect: document.getElementById('reader-work-select'),
-    modeButtons: document.querySelectorAll('[data-reader-mode]'),
-    toggleNotesBtn: document.getElementById('btn-toggle-notes'),
+    chapterSelect: document.getElementById('reader-chapter-select'),
+    toggleTocBtn: document.getElementById('btn-toggle-toc'),
     focusModeBtn: document.getElementById('btn-focus-mode'),
     citeBtn: document.getElementById('btn-reader-cite'),
+    pdfBtn: document.getElementById('btn-reader-pdf'),
     printBtn: document.getElementById('btn-reader-print'),
     layout: document.getElementById('reader-layout'),
     paper: document.getElementById('reader-paper'),
-    notesList: document.getElementById('notes-panel-list'),
-    notesCount: document.getElementById('notes-panel-count'),
-    closeNotesBtn: document.getElementById('btn-close-notes-panel')
+    tocList: document.getElementById('toc-panel-list'),
+    tocCount: document.getElementById('toc-panel-count'),
+    closeTocBtn: document.getElementById('btn-close-toc-panel')
   };
 
   function getPeriodName(periodId) {
     return PERIODS.find((p) => p.id === periodId)?.label || periodId;
+  }
+
+  function saveLastChapter(workId, chapterId) {
+    try {
+      localStorage.setItem(STORAGE_KEY_PREFIX + workId, chapterId);
+    } catch {
+      // Ignora erro de storage bloqueado
+    }
+  }
+
+  function loadLastChapter(workId) {
+    try {
+      return localStorage.getItem(STORAGE_KEY_PREFIX + workId);
+    } catch {
+      return null;
+    }
   }
 
   function populateWorkSelect() {
@@ -58,23 +68,68 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     els.workSelect.innerHTML = works
       .map(
         (w) =>
-          `<option value="${escapeHtml(w.id)}" ${w.id === state.workId ? 'selected' : ''}>${escapeHtml(w.yearDisplay)} — ${escapeHtml(w.title)}</option>`
+          `<option value="${escapeHtml(w.id)}" ${w.id === state.workId ? 'selected' : ''}>${escapeHtml(w.title)}</option>`
       )
       .join('');
   }
 
-  function setMode(mode) {
-    state.mode = mode;
-    if (els.paper) els.paper.setAttribute('data-mode', mode);
-    els.modeButtons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-reader-mode') === mode));
-    });
+  function populateChapterControls(bookData) {
+    const chapters = bookData?.chapters || [];
+    if (els.chapterSelect) {
+      els.chapterSelect.disabled = !chapters.length;
+      els.chapterSelect.innerHTML = chapters
+        .map(
+          (ch) =>
+            `<option value="${escapeHtml(ch.id)}" ${ch.id === state.chapterId ? 'selected' : ''}>${ch.index}. ${escapeHtml(ch.shortTitle || ch.title)}</option>`
+        )
+        .join('');
+    }
+
+    if (els.tocCount) {
+      els.tocCount.textContent = `${chapters.length} ${chapters.length === 1 ? 'seção' : 'seções'}`;
+    }
+
+    if (els.tocList) {
+      if (!chapters.length) {
+        els.tocList.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Nenhum capítulo disponível.</p>';
+        return;
+      }
+
+      els.tocList.innerHTML = `
+        <ol class="toc-list">
+          ${chapters
+            .map((ch) => {
+              const isCurrent = ch.id === state.chapterId;
+              const pageRange = ch.startPage === ch.endPage
+                ? `p. ${ch.startPage}`
+                : `pp. ${ch.startPage}–${ch.endPage}`;
+              return `
+                <li>
+                  <button
+                    type="button"
+                    class="toc-item ${isCurrent ? 'is-active' : ''}"
+                    data-toc-chapter="${escapeHtml(ch.id)}"
+                    aria-current="${isCurrent ? 'true' : 'false'}"
+                  >
+                    <span class="toc-item-num">${String(ch.index).padStart(2, '0')}</span>
+                    <span class="toc-item-body">
+                      <span class="toc-item-title">${escapeHtml(ch.shortTitle || ch.title)}</span>
+                      <span class="toc-item-pages">${escapeHtml(pageRange)}</span>
+                    </span>
+                  </button>
+                </li>
+              `;
+            })
+            .join('')}
+        </ol>
+      `;
+    }
   }
 
-  function setNotesOpen(isOpen) {
-    state.notesOpen = isOpen;
+  function setTocOpen(isOpen) {
+    state.tocOpen = isOpen;
     els.layout?.classList.toggle('notes-collapsed', !isOpen);
-    els.toggleNotesBtn?.setAttribute('aria-pressed', String(isOpen));
+    els.toggleTocBtn?.setAttribute('aria-pressed', String(isOpen));
   }
 
   function setFocusMode(isFocused) {
@@ -89,149 +144,117 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     }
   }
 
-  function selectNote(noteId, { scrollIntoPanel = true } = {}) {
-    const id = Number(noteId);
-    state.activeNoteId = id;
-    if (!state.notesOpen) setNotesOpen(true);
-
-    // Update inline ref buttons
-    els.paper?.querySelectorAll('.note-ref').forEach((btn) => {
-      const isMatch = Number(btn.getAttribute('data-note-id')) === id;
-      btn.setAttribute('aria-expanded', String(isMatch));
-      btn.closest('.parallel-row')?.classList.toggle('is-highlighted', isMatch);
-    });
-
-    // Update cards in notes panel
-    let targetCard = null;
-    els.notesList?.querySelectorAll('.note-card').forEach((card) => {
-      const isMatch = Number(card.getAttribute('data-note-card')) === id;
-      card.classList.toggle('is-active', isMatch);
-      if (isMatch) targetCard = card;
-    });
-
-    if (targetCard && scrollIntoPanel) {
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      targetCard.focus({ preventScroll: true });
+  async function fetchBookData(work) {
+    if (state.bookCache.has(work.id)) {
+      return state.bookCache.get(work.id);
     }
+    const url = `${work.bookDataPath}?v=20261218i`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`Falha ao carregar texto da obra (${res.status})`);
+    }
+    const data = await res.json();
+    state.bookCache.set(work.id, data);
+    return data;
   }
 
-  function renderWork(workId) {
-    const works = getAllWorks();
-    const work = getWorkById(workId) || works[0];
+  function renderBlocksHtml(blocks = []) {
+    return blocks
+      .map((block) => {
+        const text = escapeHtml(block.text || '');
+        if (!text) return '';
+        if (block.type === 'h2') return `<h3 class="book-subheading-major">${text}</h3>`;
+        if (block.type === 'h3') return `<h4 class="book-subheading">${text}</h4>`;
+        return `<p>${text}</p>`;
+      })
+      .join('');
+  }
 
-    if (!work) {
-      state.workId = null;
-      state.activeNoteId = null;
-      populateWorkSelect();
-      if (els.citeBtn) els.citeBtn.disabled = true;
-      if (els.printBtn) els.printBtn.disabled = true;
-      if (els.paper) {
-        els.paper.innerHTML = `
-          <div class="empty-state" style="border:none;padding:2.5rem 1rem;">
-            <span class="kicker">Leitor Bilíngue</span>
-            <h2 style="margin-top:0.5rem;">Nenhuma obra carregada no momento</h2>
-            <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
-              Selecione uma obra disponível no catálogo do Instituto Philip Schaff para iniciar a leitura em texto paralelo bilíngue.
-            </p>
-            <a href="#catalogo" class="btn btn-primary">Voltar ao Catálogo</a>
-          </div>
-        `;
-      }
-      if (els.notesCount) els.notesCount.textContent = '0 notas';
-      if (els.notesList) {
-        els.notesList.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">As notas críticas da obra selecionada aparecerão aqui.</p>`;
-      }
-      if (els.progressBar) els.progressBar.style.width = '0%';
-      return;
-    }
+  function renderChapterContent(work, bookData, chapter, { scrollToTop = false } = {}) {
+    state.chapterId = chapter.id;
+    saveLastChapter(work.id, chapter.id);
+    populateChapterControls(bookData);
 
-    if (els.citeBtn) els.citeBtn.disabled = false;
-    if (els.printBtn) els.printBtn.disabled = false;
-
-    state.workId = work.id;
-    state.activeNoteId = null;
-    populateWorkSelect();
-    setMode(state.mode);
-    setNotesOpen(state.notesOpen);
+    const chapters = bookData.chapters || [];
+    const curIdx = chapters.findIndex((c) => c.id === chapter.id);
+    const prevChapter = curIdx > 0 ? chapters[curIdx - 1] : null;
+    const nextChapter = curIdx >= 0 && curIdx < chapters.length - 1 ? chapters[curIdx + 1] : null;
 
     const abnt = generateAbntCitations(work);
-    const notes = work.notes || [];
+    const pageRange = chapter.startPage === chapter.endPage
+      ? `p. ${chapter.startPage}`
+      : `pp. ${chapter.startPage}–${chapter.endPage}`;
+    const pdfChapterHref = work.pdf?.path ? `${work.pdf.path}#page=${chapter.startPage}` : null;
 
     if (els.paper) {
       els.paper.innerHTML = `
         <header class="reader-edition-header">
           <div class="work-card-meta">
             <span class="badge">${escapeHtml(getPeriodName(work.period))}</span>
-            <span class="badge badge-lang">${escapeHtml(work.languageLabel || work.language)}</span>
-            <span class="badge">${escapeHtml(work.yearDisplay || '')}</span>
+            <span class="badge badge-lang">Original: ${escapeHtml(work.languageLabel || work.language)}</span>
+            ${work.pdf?.pages ? `<span class="badge">${escapeHtml(work.pdf.pages)} páginas no PDF</span>` : ''}
+            <span class="badge">${chapters.length} seções</span>
           </div>
           <h2>${escapeHtml(work.title)}</h2>
           <p class="reader-original-title" lang="${escapeHtml(work.language || 'und')}">${escapeHtml(work.originalTitle || '')}</p>
           <div class="reader-meta-grid">
             <div>
-              <span class="reader-meta-label">Autor / Origem</span>
+              <span class="reader-meta-label">Autor</span>
               <strong>${escapeHtml(work.author)}</strong>
             </div>
             <div>
-              <span class="reader-meta-label">Tradução e Notas</span>
-              <span>${escapeHtml(work.translator || 'Equipe Editorial do Instituto Philip Schaff')}</span>
+              <span class="reader-meta-label">Edição Digital</span>
+              <span>${escapeHtml(work.translator || 'Instituto Philip Schaff')}</span>
             </div>
             <div>
               <span class="reader-meta-label">Fonte de Referência</span>
-              <span>${escapeHtml(work.sourceEdition || 'Edição crítica em domínio público')}</span>
+              <span>${escapeHtml(work.sourceEdition || 'Edição em domínio público')}</span>
             </div>
           </div>
         </header>
 
-        <div class="parallel-header" aria-hidden="true">
-          <span>Seção</span>
-          <span class="col-original">Texto Original (${escapeHtml(work.languageLabel || work.language)})</span>
-          <span class="col-translation">Tradução em Português</span>
-        </div>
+        <div class="book-chapter-shell">
+          <div class="book-chapter-head">
+            <span class="kicker">Seção ${chapter.index} de ${chapters.length} · ${escapeHtml(pageRange)} do PDF</span>
+            <h2 class="book-chapter-title" id="active-chapter-title">${escapeHtml(chapter.title)}</h2>
+            ${
+              pdfChapterHref
+                ? `<div class="book-chapter-links">
+                    <a class="book-pdf-jump" href="${escapeHtml(pdfChapterHref)}" target="_blank" rel="noopener noreferrer">
+                      Abrir esta seção no PDF original (p. ${escapeHtml(chapter.startPage)}) ↗
+                    </a>
+                  </div>`
+                : ''
+            }
+          </div>
 
-        <div class="parallel-body" role="region" aria-label="Texto bilíngue paralelo">
-          ${(work.segments || [])
-            .map(
-              (seg) => `
-                <div class="parallel-row" data-segment="${escapeHtml(seg.num)}">
-                  <div class="segment-num" aria-label="Seção ${escapeHtml(seg.num)}">§ ${escapeHtml(seg.num)}</div>
-                  <p class="segment-original" lang="${escapeHtml(work.language || 'und')}">${escapeHtml(seg.original)}</p>
-                  <p class="segment-translation" lang="pt-BR">${formatTranslationWithNotes(seg.translation, notes, 'reader')}</p>
-                </div>
-              `
-            )
-            .join('')}
-        </div>
+          <div class="book-prose" lang="pt-BR">
+            ${renderBlocksHtml(chapter.blocks)}
+          </div>
 
-        <section class="reader-endnotes" aria-labelledby="reader-endnotes-heading">
-          <h3 id="reader-endnotes-heading">Aparato Crítico e Notas da Edição (${notes.length})</h3>
-          ${
-            notes.length
-              ? `<ol class="endnotes-list">
-                  ${notes
-                    .map(
-                      (n) => `
-                        <li class="endnote-item">
-                          <div><span class="note-num">${n.id}</span></div>
-                          <div>
-                            <span class="badge">${escapeHtml(n.type || 'Nota')}</span>
-                            ${n.lemma ? `<strong style="margin-left:0.4rem;">${escapeHtml(n.lemma)}:</strong>` : ''}
-                            <span>${escapeHtml(n.text)}</span>
-                          </div>
-                        </li>
-                      `
-                    )
-                    .join('')}
-                </ol>`
-              : `<p style="color:var(--text-muted);margin-top:0.5rem;">Esta edição ainda não possui notas críticas registradas.</p>`
-          }
-        </section>
+          <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+            ${
+              prevChapter
+                ? `<button type="button" class="btn btn-secondary chapter-nav-btn" data-jump-chapter="${escapeHtml(prevChapter.id)}">
+                    ← Anterior: ${escapeHtml(prevChapter.shortTitle || prevChapter.title)}
+                  </button>`
+                : '<span></span>'
+            }
+            ${
+              nextChapter
+                ? `<button type="button" class="btn btn-primary chapter-nav-btn chapter-nav-next" data-jump-chapter="${escapeHtml(nextChapter.id)}">
+                    Próximo: ${escapeHtml(nextChapter.shortTitle || nextChapter.title)} →
+                  </button>`
+                : `<a href="#catalogo" class="btn btn-secondary chapter-nav-btn chapter-nav-next">Voltar ao acervo</a>`
+            }
+          </nav>
+        </div>
 
         <section class="reader-abnt-box" aria-labelledby="reader-abnt-heading">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
             <div>
               <span class="kicker">Referência Acadêmica</span>
-              <h3 id="reader-abnt-heading" style="margin-top:0.25rem;">Como citar esta tradução (ABNT NBR 6023:2018)</h3>
+              <h3 id="reader-abnt-heading" style="margin-top:0.25rem;">Como citar esta obra (ABNT NBR 6023:2018)</h3>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
               <button type="button" class="btn btn-primary btn-sm" id="btn-reader-copy-abnt">Copiar ABNT</button>
@@ -253,68 +276,176 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
       document.getElementById('btn-reader-more-cite')?.addEventListener('click', () => {
         onOpenCitation(work.id);
       });
+
+      els.paper.querySelectorAll('[data-jump-chapter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-jump-chapter');
+          const nextCh = chapters.find((c) => c.id === targetId);
+          if (nextCh) {
+            renderChapterContent(work, bookData, nextCh, { scrollToTop: true });
+          }
+        });
+      });
     }
 
-    // Render lateral notes panel
-    if (els.notesCount) {
-      els.notesCount.textContent = `${notes.length} ${notes.length === 1 ? 'nota' : 'notas'}`;
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    updateReadingProgress();
+  }
+
+  async function renderWork(workId, chapterId = null) {
+    const works = getAllWorks();
+    const work = getWorkById(workId) || works[0];
+
+    if (!work) {
+      state.workId = null;
+      state.chapterId = null;
+      populateWorkSelect();
+      if (els.citeBtn) els.citeBtn.disabled = true;
+      if (els.printBtn) els.printBtn.disabled = true;
+      if (els.pdfBtn) els.pdfBtn.hidden = true;
+      if (els.paper) {
+        els.paper.innerHTML = `
+          <div class="empty-state" style="border:none;padding:2.5rem 1rem;">
+            <span class="kicker">Leitor Imersivo</span>
+            <h2 style="margin-top:0.5rem;">Nenhuma obra carregada no momento</h2>
+            <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
+              Selecione uma obra disponível no acervo do Instituto Philip Schaff para iniciar a leitura.
+            </p>
+            <a href="#catalogo" class="btn btn-primary">Voltar ao Acervo</a>
+          </div>
+        `;
+      }
+      if (els.progressBar) els.progressBar.style.width = '0%';
+      return;
     }
 
-    if (els.notesList) {
-      if (!notes.length) {
-        els.notesList.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Nenhuma nota crítica cadastrada para esta obra.</p>`;
+    const token = ++state.renderToken;
+    state.workId = work.id;
+    populateWorkSelect();
+    setTocOpen(state.tocOpen);
+
+    if (els.citeBtn) els.citeBtn.disabled = false;
+    if (els.printBtn) els.printBtn.disabled = false;
+    if (els.pdfBtn) {
+      if (work.pdf?.path) {
+        els.pdfBtn.hidden = false;
+        els.pdfBtn.href = work.pdf.path;
+        els.pdfBtn.setAttribute('download', '');
       } else {
-        els.notesList.innerHTML = notes
-          .map(
-            (n) => `
-              <article class="note-card" id="reader-note-card-${n.id}" data-note-card="${n.id}" tabindex="-1">
-                <div class="note-card-head">
-                  <span class="note-num" aria-hidden="true">${n.id}</span>
-                  <span class="badge">${escapeHtml(n.type || 'Nota')}</span>
-                </div>
-                ${n.lemma ? `<span class="note-lemma">“${escapeHtml(n.lemma)}”</span>` : ''}
-                <p class="note-body">${escapeHtml(n.text)}</p>
-                <button type="button" class="btn btn-ghost btn-sm" data-back-to-ref="${n.id}">
-                  ↑ Voltar ao trecho [${n.id}]
-                </button>
-              </article>
-            `
-          )
-          .join('');
+        els.pdfBtn.hidden = true;
       }
     }
 
-    updateScrollProgress();
+    if (!state.bookCache.has(work.id)) {
+      if (els.chapterSelect) {
+        els.chapterSelect.disabled = true;
+        els.chapterSelect.innerHTML = '<option value="">Carregando capítulos…</option>';
+      }
+      if (els.tocCount) els.tocCount.textContent = 'Carregando…';
+      if (els.tocList) {
+        els.tocList.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Carregando sumário da obra…</p>';
+      }
+      if (els.paper) {
+        els.paper.innerHTML = `
+          <div class="reader-loading" role="status" aria-live="polite">
+            <span class="kicker">Preparando leitura</span>
+            <h2>${escapeHtml(work.title)}</h2>
+            <p>Carregando os capítulos desta edição para leitura acessível…</p>
+          </div>
+        `;
+      }
+    }
+
+    try {
+      const bookData = await fetchBookData(work);
+      if (token !== state.renderToken) return;
+
+      const chapters = bookData.chapters || [];
+      if (!chapters.length) {
+        throw new Error('Nenhum capítulo encontrado nesta edição.');
+      }
+
+      const remembered = loadLastChapter(work.id);
+      const targetChapter =
+        chapters.find((c) => c.id === chapterId) ||
+        chapters.find((c) => c.id === remembered) ||
+        chapters[0];
+
+      renderChapterContent(work, bookData, targetChapter, { scrollToTop: false });
+    } catch (err) {
+      if (token !== state.renderToken) return;
+      if (els.chapterSelect) {
+        els.chapterSelect.disabled = true;
+        els.chapterSelect.innerHTML = '<option value="">Indisponível</option>';
+      }
+      if (els.tocCount) els.tocCount.textContent = '0 seções';
+      if (els.tocList) {
+        els.tocList.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Sumário indisponível no momento.</p>';
+      }
+      if (els.paper) {
+        els.paper.innerHTML = `
+          <div class="empty-state" style="border:none;padding:2.5rem 1rem;">
+            <span class="kicker">Aviso de carregamento</span>
+            <h2 style="margin-top:0.5rem;">Não foi possível carregar o texto no leitor</h2>
+            <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
+              ${escapeHtml(err?.message || 'Tente recarregar a página ou abrir a edição em PDF.')}
+            </p>
+            ${
+              work.pdf?.path
+                ? `<a href="${escapeHtml(work.pdf.path)}" class="btn btn-primary">Abrir PDF completo</a>`
+                : ''
+            }
+          </div>
+        `;
+      }
+    }
   }
 
-  function updateScrollProgress() {
-    if (!els.progressBar || !els.section || !els.section.classList.contains('is-active')) return;
-    const rect = els.paper?.getBoundingClientRect();
-    if (!rect) return;
-    const total = Math.max(1, els.paper.offsetHeight - window.innerHeight * 0.6);
-    const scrolled = Math.max(0, -rect.top + 120);
-    const pct = Math.min(100, Math.max(0, Math.round((scrolled / total) * 100)));
-    els.progressBar.style.width = `${pct}%`;
+  function updateReadingProgress() {
+    if (!els.progressBar || !els.section?.classList.contains('is-active')) return;
+    const docEl = document.documentElement;
+    const scrollTop = window.scrollY || docEl.scrollTop;
+    const maxScroll = docEl.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+    els.progressBar.style.width = `${pct.toFixed(1)}%`;
   }
 
   function bindEvents() {
     els.workSelect?.addEventListener('change', (e) => {
-      const id = e.target.value;
-      window.location.hash = `#leitor/${encodeURIComponent(id)}`;
+      const nextId = e.target.value;
+      window.location.hash = `#leitor/${encodeURIComponent(nextId)}`;
     });
 
-    els.modeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setMode(btn.getAttribute('data-reader-mode'));
-      });
+    els.chapterSelect?.addEventListener('change', (e) => {
+      const chapterId = e.target.value;
+      const work = getWorkById(state.workId);
+      const bookData = state.bookCache.get(state.workId);
+      const chapter = bookData?.chapters?.find((c) => c.id === chapterId);
+      if (work && bookData && chapter) {
+        renderChapterContent(work, bookData, chapter, { scrollToTop: true });
+      }
     });
 
-    els.toggleNotesBtn?.addEventListener('click', () => {
-      setNotesOpen(!state.notesOpen);
+    els.tocList?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toc-chapter]');
+      if (!btn) return;
+      const chapterId = btn.getAttribute('data-toc-chapter');
+      const work = getWorkById(state.workId);
+      const bookData = state.bookCache.get(state.workId);
+      const chapter = bookData?.chapters?.find((c) => c.id === chapterId);
+      if (work && bookData && chapter) {
+        renderChapterContent(work, bookData, chapter, { scrollToTop: true });
+      }
     });
 
-    els.closeNotesBtn?.addEventListener('click', () => {
-      setNotesOpen(false);
+    els.toggleTocBtn?.addEventListener('click', () => {
+      setTocOpen(!state.tocOpen);
+    });
+
+    els.closeTocBtn?.addEventListener('click', () => {
+      setTocOpen(false);
     });
 
     els.focusModeBtn?.addEventListener('click', () => {
@@ -329,30 +460,7 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
       window.print();
     });
 
-    els.paper?.addEventListener('click', (e) => {
-      const refBtn = e.target.closest('.note-ref');
-      if (!refBtn) return;
-      selectNote(refBtn.getAttribute('data-note-id'), { scrollIntoPanel: true });
-    });
-
-    els.notesList?.addEventListener('click', (e) => {
-      const backBtn = e.target.closest('[data-back-to-ref]');
-      if (backBtn) {
-        const id = backBtn.getAttribute('data-back-to-ref');
-        const refEl = document.getElementById(`reader-note-ref-${id}`);
-        if (refEl) {
-          refEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          refEl.focus();
-        }
-        return;
-      }
-      const card = e.target.closest('[data-note-card]');
-      if (card) {
-        selectNote(card.getAttribute('data-note-card'), { scrollIntoPanel: false });
-      }
-    });
-
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && state.focusMode) {
         setFocusMode(false);
@@ -363,9 +471,14 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
   bindEvents();
 
   return {
-    openWork: renderWork,
-    refreshList: populateWorkSelect,
-    exitFocusMode: () => state.focusMode && setFocusMode(false),
-    getCurrentWorkId: () => state.workId
+    openWork(workId, chapterId = null) {
+      renderWork(workId, chapterId);
+    },
+    getCurrentWorkId() {
+      return state.workId;
+    },
+    exitFocusMode() {
+      if (state.focusMode) setFocusMode(false);
+    }
   };
 }

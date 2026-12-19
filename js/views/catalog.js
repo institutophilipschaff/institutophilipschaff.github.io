@@ -2,8 +2,8 @@
  * Visão do Catálogo Filtravel por Período e Idioma — Instituto Philip Schaff
  */
 
-import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218c';
-import { escapeHtml } from '../utils/abnt.js?v=20261217f';
+import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218i';
+import { escapeHtml } from '../utils/abnt.js?v=20261218i';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
   const state = {
@@ -154,12 +154,12 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
             </div>
             <div class="work-card-actions">
               ${work.pdf ? `
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(workLink)}">Ver edição</a>
-                <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}">Abrir PDF</a>
+                ${work.bookDataPath ? `<button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">Ler no Leitor</button>` : ''}
+                <a class="btn ${work.bookDataPath ? 'btn-secondary' : 'btn-primary'} btn-sm" href="${escapeHtml(work.pdf.path)}">Abrir PDF</a>
                 <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}" download>Baixar PDF</a>
               ` : `
                 <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
-                  Ler em Texto Paralelo
+                  Ler no Leitor
                 </button>
                 <button type="button" class="btn btn-secondary btn-sm" data-cite-work="${escapeHtml(work.id)}" aria-label="Gerar citação ABNT de ${escapeHtml(work.title)}">
                   Citar (ABNT)
