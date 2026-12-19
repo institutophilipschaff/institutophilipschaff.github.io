@@ -407,8 +407,24 @@ body.drawer-open {
   margin-bottom: clamp(1.6rem, 4vw, 2.75rem);
 }
 
+.home-emblem {
+  display: block;
+  width: clamp(56px, 6vw, 72px);
+  height: clamp(56px, 6vw, 72px);
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+[data-theme="dark"] .home-emblem {
+  filter: brightness(2.15) saturate(0.85);
+}
+
+[data-theme="high-contrast"] .home-emblem {
+  filter: brightness(0) invert(1);
+}
+
 .home-intro h1 {
-  margin: 0.35em 0 0.15em;
+  margin: 0.2em 0 0.15em;
   font-size: clamp(2.35em, calc(1.35em + 3.3vw), 4.2em);
   text-wrap: balance;
 }
