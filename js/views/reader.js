@@ -182,15 +182,13 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
     const pageRange = chapter.startPage === chapter.endPage
       ? `p. ${chapter.startPage}`
       : `pp. ${chapter.startPage}–${chapter.endPage}`;
-    const pdfChapterHref = work.pdf?.path ? `${work.pdf.path}#page=${chapter.startPage}` : null;
-
     if (els.paper) {
       els.paper.innerHTML = `
         <header class="reader-edition-header">
           <div class="work-card-meta">
             <span class="badge">${escapeHtml(getPeriodName(work.period))}</span>
             <span class="badge badge-lang">Original: ${escapeHtml(work.languageLabel || work.language)}</span>
-            ${work.pdf?.pages ? `<span class="badge">${escapeHtml(work.pdf.pages)} páginas no PDF</span>` : ''}
+            ${work.pdf?.pages ? `<span class="badge">${escapeHtml(work.pdf.pages)} páginas</span>` : ''}
             <span class="badge">${chapters.length} seções</span>
           </div>
           <h2>${escapeHtml(work.title)}</h2>
@@ -213,17 +211,8 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
 
         <div class="book-chapter-shell">
           <div class="book-chapter-head">
-            <span class="kicker">Seção ${chapter.index} de ${chapters.length} · ${escapeHtml(pageRange)} do PDF</span>
+            <span class="kicker">Seção ${chapter.index} de ${chapters.length} · ${escapeHtml(pageRange)}</span>
             <h2 class="book-chapter-title" id="active-chapter-title">${escapeHtml(chapter.title)}</h2>
-            ${
-              pdfChapterHref
-                ? `<div class="book-chapter-links">
-                    <a class="book-pdf-jump" href="${escapeHtml(pdfChapterHref)}" target="_blank" rel="noopener noreferrer">
-                      Abrir esta seção no PDF original (p. ${escapeHtml(chapter.startPage)}) ↗
-                    </a>
-                  </div>`
-                : ''
-            }
           </div>
 
           <div class="book-prose" lang="pt-BR">
@@ -376,13 +365,9 @@ export function createReaderView({ getAllWorks, getWorkById, onOpenCitation, onN
             <span class="kicker">Aviso de carregamento</span>
             <h2 style="margin-top:0.5rem;">Não foi possível carregar o texto no leitor</h2>
             <p style="max-width:54ch;margin:0.75rem auto 1.4rem;color:var(--text-secondary);">
-              ${escapeHtml(err?.message || 'Tente recarregar a página ou abrir a edição em PDF.')}
+              ${escapeHtml(err?.message || 'Tente recarregar a página para carregar esta obra.')}
             </p>
-            ${
-              work.pdf?.path
-                ? `<a href="${escapeHtml(work.pdf.path)}" class="btn btn-primary">Abrir PDF completo</a>`
-                : ''
-            }
+            <a href="#catalogo" class="btn btn-primary">Voltar ao Acervo</a>
           </div>
         `;
       }

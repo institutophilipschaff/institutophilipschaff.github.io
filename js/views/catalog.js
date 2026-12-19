@@ -128,43 +128,28 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
 
     els.grid.innerHTML = visible
       .map((work) => {
-        const segCount = work.segments?.length || 0;
-        const noteCount = work.notes?.length || 0;
-        const workLink = `${work.pdf ? '#' : '#leitor/'}${encodeURIComponent(work.id)}`;
+        const workLink = `#leitor/${encodeURIComponent(work.id)}`;
         return `
           <article class="work-card" aria-labelledby="work-title-${escapeHtml(work.id)}">
             <div class="work-card-meta">
               <span class="badge">${escapeHtml(work.yearDisplay || String(work.year))}</span>
               <span class="badge badge-lang">${escapeHtml(work.languageLabel || work.language)}</span>
               <span class="badge">${escapeHtml(getPeriodLabel(work.period))}</span>
-              ${work.pdf ? '<span class="badge">PDF em português</span>' : ''}
+              <span class="badge">Edição em português</span>
             </div>
             <h2 class="work-card-title" id="work-title-${escapeHtml(work.id)}">
-              <a href="${escapeHtml(workLink)}" ${work.pdf ? '' : `data-open-work="${escapeHtml(work.id)}"`}>${escapeHtml(work.title)}</a>
+              <a href="${escapeHtml(workLink)}" data-open-work="${escapeHtml(work.id)}">${escapeHtml(work.title)}</a>
             </h2>
             <p class="work-card-original" lang="${escapeHtml(work.language || 'und')}">${escapeHtml(work.originalTitle || '')}</p>
             <p class="work-card-author">${escapeHtml(work.author)}</p>
             <p class="work-card-summary">${escapeHtml(work.summary)}</p>
             <div class="work-card-stats">
-              ${work.pdf ? `<span>${escapeHtml(work.pdf.pages)} páginas</span>` : `
-                <span>${segCount} ${segCount === 1 ? 'seção bilíngue' : 'seções bilíngues'}</span>
-                <span>•</span>
-                <span>${noteCount} ${noteCount === 1 ? 'nota crítica' : 'notas críticas'}</span>
-              `}
+              ${work.pdf?.pages ? `<span>${escapeHtml(work.pdf.pages)} páginas</span>` : ''}
             </div>
             <div class="work-card-actions">
-              ${work.pdf ? `
-                ${work.bookDataPath ? `<button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">Ler no Leitor</button>` : ''}
-                <a class="btn ${work.bookDataPath ? 'btn-secondary' : 'btn-primary'} btn-sm" href="${escapeHtml(work.pdf.path)}">Abrir PDF</a>
-                <a class="btn btn-secondary btn-sm" href="${escapeHtml(work.pdf.path)}" download>Baixar PDF</a>
-              ` : `
-                <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
-                  Ler no Leitor
-                </button>
-                <button type="button" class="btn btn-secondary btn-sm" data-cite-work="${escapeHtml(work.id)}" aria-label="Gerar citação ABNT de ${escapeHtml(work.title)}">
-                  Citar (ABNT)
-                </button>
-              `}
+              <button type="button" class="btn btn-primary btn-sm" data-open-work="${escapeHtml(work.id)}">
+                Ler no Leitor
+              </button>
             </div>
           </article>
         `;
