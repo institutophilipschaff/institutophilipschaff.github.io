@@ -1,14 +1,13 @@
 /**
- * Visão do Catálogo Filtravel por Período e Idioma — Instituto Philip Schaff
+ * Visão do Catálogo Filtrável por Período — Instituto Philip Schaff
  */
 
-import { PERIODS, LANGUAGES } from '../data/corpus.js?v=20261218i';
-import { escapeHtml } from '../utils/abnt.js?v=20261218i';
+import { PERIODS } from '../data/corpus.js?v=20261218i';
+import { escapeHtml } from '../utils/abnt.js?v=20261218l';
 
 export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation }) {
   const state = {
     period: 'all',
-    language: 'all',
     query: '',
     sort: 'year-asc'
   };
@@ -18,7 +17,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
     sort: document.getElementById('catalog-sort'),
     clearBtn: document.getElementById('catalog-clear-filters'),
     periodFilters: document.getElementById('catalog-period-filters'),
-    languageFilters: document.getElementById('catalog-language-filters'),
     countStatus: document.getElementById('catalog-count-status'),
     grid: document.getElementById('catalog-grid')
   };
@@ -41,16 +39,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
         )
         .join('');
     }
-
-    if (els.languageFilters) {
-      const langItems = [{ code: 'all', label: 'Todos os idiomas' }, ...LANGUAGES];
-      els.languageFilters.innerHTML = langItems
-        .map(
-          (l) =>
-            `<button type="button" class="filter-chip" data-filter-language="${escapeHtml(l.code)}" aria-pressed="${state.language === l.code}">${escapeHtml(l.label)}</button>`
-        )
-        .join('');
-    }
   }
 
   function filterAndSort(works) {
@@ -58,7 +46,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
 
     const filtered = works.filter((w) => {
       if (state.period !== 'all' && w.period !== state.period) return false;
-      if (state.language !== 'all' && w.language !== state.language) return false;
       if (q) {
         const haystack = normalizeSearch([
           w.title,
@@ -66,7 +53,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
           w.author,
           w.summary,
           w.yearDisplay,
-          w.languageLabel,
           ...(w.tags || [])
         ].join(' '));
         if (!haystack.includes(q)) return false;
@@ -118,7 +104,7 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       els.grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <h3>Nenhuma obra encontrada</h3>
-          <p>Não há obras correspondentes à combinação atual de período, idioma e busca.</p>
+          <p>Não há obras correspondentes à combinação atual de período e busca.</p>
           <button type="button" class="btn btn-secondary" id="catalog-empty-reset">Limpar filtros do catálogo</button>
         </div>
       `;
@@ -133,7 +119,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
           <article class="work-card" aria-labelledby="work-title-${escapeHtml(work.id)}">
             <div class="work-card-meta">
               <span class="badge">${escapeHtml(work.yearDisplay || String(work.year))}</span>
-              <span class="badge badge-lang">${escapeHtml(work.languageLabel || work.language)}</span>
               <span class="badge">${escapeHtml(getPeriodLabel(work.period))}</span>
               <span class="badge">Edição em português</span>
             </div>
@@ -159,7 +144,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
 
   function resetFilters() {
     state.period = 'all';
-    state.language = 'all';
     state.query = '';
     state.sort = 'year-asc';
     if (els.search) els.search.value = '';
@@ -184,13 +168,6 @@ export function createCatalogView({ getAllWorks, onOpenReader, onOpenCitation })
       const btn = e.target.closest('[data-filter-period]');
       if (!btn) return;
       state.period = btn.getAttribute('data-filter-period');
-      render();
-    });
-
-    els.languageFilters?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter-language]');
-      if (!btn) return;
-      state.language = btn.getAttribute('data-filter-language');
       render();
     });
 
